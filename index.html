@@ -583,6 +583,116 @@ body.land .reqbar{bottom:12px;left:40%}
 .dtable.lb tr[data-prof]{cursor:pointer}.dtable.lb tr.me td{color:var(--gold-hi)}.dtable.lb .rk{width:40px;text-align:center}
 .dtable.lb td{padding:9px 8px;font-size:.95rem}
 @media (max-width:560px){.pstats{grid-template-columns:repeat(2,1fr)}.symgrid{grid-template-columns:repeat(6,1fr)}}
+/* ---------- cosmetics: card backs ---------- */
+.card.back.bk.back_midnight{background:repeating-linear-gradient(45deg,rgba(200,215,235,.22) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,rgba(200,215,235,.22) 0 1px,transparent 1px 7px),linear-gradient(160deg,#1c2f5a,#0b1630)}
+.card.back.bk.back_crimson{background:repeating-linear-gradient(90deg,rgba(233,207,143,.35) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 40%,#a3182f,#4d0714)}
+.card.back.bk.back_emerald{background:repeating-linear-gradient(45deg,rgba(233,207,143,.4) 0 2px,transparent 2px 10px),repeating-linear-gradient(-45deg,rgba(233,207,143,.4) 0 2px,transparent 2px 10px),linear-gradient(160deg,#17704a,#093524)}
+.card.back.bk.back_onyx{background:repeating-linear-gradient(45deg,rgba(212,175,55,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,rgba(212,175,55,.22) 0 1px,transparent 1px 6px),linear-gradient(160deg,#1e1e1e,#050505);box-shadow:inset 0 0 0 calc(var(--cw)*.06) #c9a45c}
+.card.back.bk.back_onyx:after{border-color:#e9cf8f}
+.card.back.bk.back_monogram{background:radial-gradient(circle at 50% 50%,rgba(233,207,143,.25),transparent 45%),linear-gradient(160deg,#141008,#030303)}
+.card.back.bk.back_monogram:before{content:"S";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:calc(var(--cw)*.6);color:#e9cf8f;text-shadow:0 0 6px rgba(233,207,143,.6)}
+.card.back.bk.back_royal{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 10deg,transparent 10deg 20deg),linear-gradient(160deg,#5b2a9a,#22093f)}
+.card.back.bk.back_royal:before{content:"♛";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.55);color:#f2d27a}
+.card.back.bk.back_champion{background:linear-gradient(135deg,#f6e3a5,#b98a2f 40%,#f6e3a5 60%,#8a6420);background-size:200% 200%;animation:shine 4s linear infinite}
+.card.back.bk.back_champion:before{content:"🏆";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.45)}
+@keyframes shine{0%{background-position:0% 0%}100%{background-position:200% 200%}}
+/* ---------- cosmetics: felts (tables you host) ---------- */
+[data-felt="felt_blue"] .felt{background:radial-gradient(ellipse at 50% 42%,#2a5fae 0%,#1c4686 45%,#123063 75%,#0b1e40 100%)}
+[data-felt="felt_burgundy"] .felt{background:radial-gradient(ellipse at 50% 42%,#8e2a3a 0%,#6c1b2a 45%,#4c111d 75%,#2f0911 100%)}
+[data-felt="felt_purple"] .felt{background:radial-gradient(ellipse at 50% 42%,#6b3d9e 0%,#4f2a7a 45%,#371b58 75%,#21103a 100%)}
+[data-felt="felt_onyx"] .felt{background:radial-gradient(ellipse at 50% 42%,#33363b 0%,#212327 45%,#141518 75%,#0a0a0c 100%)}
+[data-felt="felt_highlimit"] .felt{background:radial-gradient(ellipse at 50% 42%,#3d372c 0%,#28231b 50%,#14110c 100%);box-shadow:0 0 0 3px #d4af37,0 0 0 5px #1a0e07,inset 0 0 6cqw rgba(0,0,0,.6)}
+[data-felt="felt_highlimit"] .rail{background:linear-gradient(180deg,#2b2b2b,#0d0d0d);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 2px #b8902f,inset 0 2px 0 rgba(255,230,160,.35)}
+[data-felt="felt_highlimit"] .felt-print text{fill:rgba(233,207,143,.45)}
+[data-felt="felt_diamond"] .felt{background:radial-gradient(ellipse at 50% 42%,#5fb6d6 0%,#2f86a8 45%,#1a5d7c 75%,#0d3348 100%)}
+[data-felt="felt_diamond"] .rail{background:linear-gradient(180deg,#e9f4fb,#9fb7c6 50%,#5b7486);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 18px rgba(170,230,255,.55),inset 0 2px 0 #fff}
+.minifelt{position:relative;width:120px;height:62px;container-type:inline-size}
+.minifelt .rail{position:absolute;inset:0;border-radius:999px}
+.minifelt .felt{inset:6px}
+/* ---------- cosmetics: rings, names, titles ---------- */
+.av.rg.ring_silver{box-shadow:0 0 0 2px #d9dde2,0 1px 3px rgba(0,0,0,.5)}
+.av.rg.ring_gold{box-shadow:0 0 0 2px #e9c46a,0 0 0 3px #7a5a1c,0 1px 3px rgba(0,0,0,.5)}
+.av.rg.ring_flame{animation:flame 1.2s ease-in-out infinite alternate}
+@keyframes flame{0%{box-shadow:0 0 0 2px #ff9a1f,0 0 6px 2px #ff4d00}100%{box-shadow:0 0 0 2px #ffd34d,0 0 12px 4px #ff7a00}}
+.av.rg.ring_shimmer{animation:shim 2.4s linear infinite}
+@keyframes shim{0%{box-shadow:0 0 0 2px #f6f0e2,0 0 8px #e9cf8f}50%{box-shadow:0 0 0 2px #e9cf8f,0 0 14px #fff}100%{box-shadow:0 0 0 2px #f6f0e2,0 0 8px #e9cf8f}}
+.av.rg.ring_diamond{box-shadow:0 0 0 2px #e8f7ff,0 0 0 4px #7fd0f0,0 0 14px rgba(160,230,255,.9);animation:spark 1.8s ease-in-out infinite}
+@keyframes spark{50%{box-shadow:0 0 0 2px #fff,0 0 0 4px #b8ecff,0 0 22px rgba(200,245,255,1)}}
+.av.rg.ring_laurel{box-shadow:0 0 0 2px #6fae4a,0 0 0 4px #d4af37,0 0 10px rgba(212,175,55,.6)}
+.nmx.name_gold{color:#f0cf74;text-shadow:0 0 6px rgba(240,207,116,.35)}
+.nmx.name_silver,.nmx.name_aurora,.nmx.name_whale{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:nameflow 3s linear infinite}
+.nmx.name_silver{background-image:linear-gradient(90deg,#9aa3ad,#ffffff,#9aa3ad)}
+.nmx.name_aurora{background-image:linear-gradient(90deg,#57e1c1,#6b8cff,#d36bff,#ffb35c,#57e1c1)}
+.nmx.name_whale{background-image:linear-gradient(90deg,#c9962e,#fff1b8,#c9962e);filter:drop-shadow(0 0 6px rgba(255,215,110,.7))}
+@keyframes nameflow{to{background-position:200% center}}
+.ptitle{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.85;line-height:1.1;margin-top:1px}
+.ptitle.big{font-size:.7rem;margin-top:4px}
+.lbt{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-left:8px;opacity:.8}
+/* ---------- win effects ---------- */
+.fxlayer{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:visible}
+.fxlayer.fx_confetti i{position:absolute;width:7px;height:11px;border-radius:1px;animation:conf 2.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}60%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 40vmin)) rotate(calc(var(--r) * 2));opacity:0}}
+.fxlayer.fx_goldrain{overflow:hidden;border-radius:999px}
+.fxlayer.fx_goldrain i{position:absolute;top:-8%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c0,#d4af37 45%,#8a6420);box-shadow:0 0 0 2px #f6e3a5 inset,0 2px 4px rgba(0,0,0,.5);animation:rain linear forwards}
+@keyframes rain{to{transform:translateY(560%) rotate(540deg);opacity:.2}}
+.fxlayer.fx_spotlight{background:radial-gradient(circle at var(--cx) var(--cy),rgba(255,240,200,.28) 0,rgba(255,240,200,.12) 8%,rgba(0,0,0,.62) 22%);animation:spot 3.2s ease forwards;border-radius:999px}
+@keyframes spot{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.fxbox{position:relative;width:120px;height:62px;border-radius:999px;background:radial-gradient(ellipse,#1d6b45,#0b2c1d);cursor:pointer;overflow:hidden}
+.fxbox .fxlayer{border-radius:999px}
+.fxhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,240,226,.7)}
+/* ---------- shop ---------- */
+.stabs{margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-height:56vh;overflow:auto;padding-right:2px}
+.sitem{border:1px solid rgba(201,164,92,.2);border-radius:6px;background:rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:8px}
+.sitem.owned{border-color:rgba(201,164,92,.45)}
+.sprev{height:78px;display:flex;align-items:center;justify-content:center;gap:6px;background:radial-gradient(ellipse at 50% 40%,rgba(34,116,76,.35),rgba(0,0,0,.2));border-radius:4px}
+.sprev .card{--cw:44px;width:44px;height:62px;position:relative;border-radius:4px}
+.sprev .av.big{margin:0;width:54px;height:54px;font-size:28px}
+.sname{font-size:1.15rem}
+.snm{color:var(--gold-hi);font-size:1rem}
+.sds{font-size:.75rem;color:var(--muted);min-height:1em}
+.spr{font-size:.85rem;color:var(--cream)}.spr s{color:var(--muted)}.spr b{color:#9fd8a8}
+.xtag{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold-lo);color:var(--gold);padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.xtag.own{color:#9fd8a8;border-color:#4f8a5a}.xtag.whale{color:#9fd3ff;border-color:#4b7a9a}
+.earn{font-size:.72rem;color:var(--muted);border-top:1px dashed rgba(201,164,92,.25);padding-top:6px}
+.sym.prem{border-color:var(--gold-lo);box-shadow:inset 0 0 6px rgba(212,175,55,.35)}
+/* ---------- profiles, trophies, achievements ---------- */
+.trophies{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.trophy{font-size:.72rem;padding:3px 8px;border:1px solid var(--gold-lo);border-radius:12px;color:var(--gold-hi);background:rgba(212,175,55,.08)}
+.prel{display:flex;gap:6px;align-items:center;margin:0 0 12px}
+.fr-ok{color:#9fd8a8;font-size:.8rem;margin-right:6px}
+.achrow{display:flex;gap:6px;flex-wrap:wrap}
+.achi{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid var(--gold-lo)}
+.achlist{max-height:58vh}
+.arow{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid rgba(201,164,92,.12);opacity:.5}
+.arow.got{opacity:1}
+.arow .ai{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:50%;background:rgba(212,175,55,.1);border:1px solid var(--gold-lo)}
+.arow:not(.got) .ai{filter:grayscale(1)}
+.arow .ab{flex:1;text-align:left}.arow .an{color:var(--gold-hi)}.arow .ad{font-size:.75rem;color:var(--muted)}
+.arow .ar{display:flex;flex-direction:column;align-items:flex-end;font-size:.66rem;color:var(--muted);gap:2px}.arow .ar b{color:#9fd8a8}
+.achtoast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:300;display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#221a0d,#120d06);border:1px solid var(--gold);border-radius:8px;padding:12px 18px;box-shadow:0 12px 40px rgba(0,0,0,.7),0 0 24px rgba(212,175,55,.25);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:92vw}
+.achtoast.on{transform:translate(-50%,0)}
+.achtoast .ai{font-size:30px}.achtoast .ak{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.achtoast .an{font-family:var(--serif);font-size:1.2rem;color:var(--gold-hi)}.achtoast .ad{font-size:.75rem;color:var(--muted)}
+/* ---------- seasons ---------- */
+.seasonhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px solid var(--gold-lo);border-radius:6px;background:rgba(212,175,55,.06)}
+.seasonhd .sn{font-family:var(--serif);font-size:1.3rem;color:var(--gold-hi)}
+.seasonhd .prz{display:flex;gap:10px;font-size:.85rem}
+.hall{display:flex;flex-direction:column;gap:6px}
+.hrow{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;align-items:center}.hrow b{color:var(--gold-hi);min-width:80px}.hrow span{cursor:pointer}
+/* ---------- friends ---------- */
+.cnt{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:#b3263a;color:#fff;font-size:.6rem;line-height:16px;margin-left:4px;font-family:var(--sans,sans-serif)}
+.faddrow{display:flex;gap:6px}.faddrow input{flex:1}
+.flist{max-height:40vh}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid rgba(201,164,92,.12)}
+.frow .fl{display:flex;align-items:center;gap:4px;min-width:0}.frow .fn{color:var(--cream)}.frow .fs{font-size:.72rem;color:var(--muted)}
+.frow .fa{display:flex;gap:4px;flex:none}
+#inviteCard{position:fixed;right:16px;bottom:16px;z-index:250;background:linear-gradient(180deg,#221a0d,#120d06);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.7);transform:translateY(160%);transition:transform .4s ease;max-width:340px}
+#inviteCard.on{transform:none}
+#inviteCard .ivc{display:flex;gap:6px;align-items:center;color:var(--cream);font-size:.9rem}#inviteCard .ivs{font-size:.7rem;color:var(--muted)}
+#inviteCard .iva{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+@media (max-width:560px){#inviteCard{left:10px;right:10px;max-width:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sitem{padding:8px;min-width:0}.sitem .btn{font-size:.6rem;padding:7px 4px;letter-spacing:.08em;white-space:normal}.sprev{height:64px}.minifelt,.fxbox{width:100%;max-width:110px;height:54px}.sds{font-size:.68rem}.faddrow .btn{padding:8px 10px;font-size:.62rem}}
+.faddrow input{min-width:0}.sitem .btn{width:100%}
 .dsec{margin-bottom:18px}
 .dsec .panel{padding:16px 18px}
 .dsec h3{font-family:var(--serif);font-weight:400;color:var(--gold-hi);margin:0 0 10px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -658,6 +768,7 @@ body.land .reqbar{bottom:12px;left:40%}
     <div class="tb-right">
       <button class="room-code" id="roomCode" title="Copy invite link"></button>
       <button class="btn ghost hidden" id="btnVideo">Join Video</button>
+      <button class="btn ghost hidden" id="btnInviteT">Invite Friends</button>
       <button class="btn ghost" id="btnGuide">Hand Rankings</button>
       <button class="btn ghost" id="btnOdds" title="Beginner odds helper">Odds</button>
       <button class="btn ghost" id="btnSettings">Table</button>
@@ -1246,7 +1357,7 @@ class Table {
     const amt = this.rebuyAmount(), st = this.stat(p);
     p.chips += amt; p.rebuys = (p.rebuys || 0) + 1; st.rebuys = p.rebuys; p.rebuyReq = false; p.rebuyOk = false;
     if (this.settings.loanShark) {
-      const owed = Math.ceil(amt * 1.2); p.debt = (p.debt || 0) + owed;
+      const owed = Math.ceil(amt * 1.2); p.debt = (p.debt || 0) + owed; p.borrowedAt = this.handNo;
       this.addLog(`${p.name} borrows ${fmt(amt)} from the Loan Shark and now owes ${fmt(p.debt)}.`);
     } else { st.bought += amt; this.addLog(`${p.name} rebuys for ${fmt(amt)}${this.settings.rebuyLimit >= 0 ? ` (${p.rebuys} of ${this.settings.rebuyLimit})` : ''}.`); }
     this.changed();
@@ -1260,6 +1371,7 @@ class Table {
     p.known = total; p.knownLoans = loans; p.chips += d;
     const st = this.stat(p); st.bought += d - ld;
     if (dbDebt != null) p.debt = Math.max(0, dbDebt - (p.repaid || 0));
+    if (ld > 0) p.borrowedAt = this.handNo;
     if (isRebuy) { p.rebuys = (p.rebuys || 0) + 1; st.rebuys = p.rebuys; p.rebuyOk = false; p.rebuyReq = false; }
     this.addLog(ld > 0 ? `${p.name} borrows ${fmt(d)} from the Loan Shark and owes ${fmt(p.debt)}.` : isRebuy ? `${p.name} rebuys for ${fmt(d)}.` : `${p.name} buys in for ${fmt(d)}.`);
     this.changed();
@@ -1560,8 +1672,34 @@ class Table {
     const h = this.hand; h.over = true; h.toAct = null; h.pendingAt = 0; h.simul = false;
     this.collectDebts(h);
     this.recordHandStats(h);
+    try { this.checkAchievements(h); } catch (e) {}
     this.checkEliminations(h);
     this.nextHandAt = this.now() + delay;
+  }
+  // hand-based achievements, reported by the host; only real players, and only with 2+ real players seated
+  checkAchievements(h) {
+    const cb = this.onAchieve || (this.td && this.td.onAchieve); if (!cb) return;
+    if (this.players.filter(p => !p.bot && p.seat != null).length < 2) return;
+    const give = (id, a) => { const p = this.player(id); if (p && !p.bot) cb(id, a); };
+    if (h.kind === 'poker') {
+      const bb = h.bb || this.stakes().bb, showdown = (h.results || []).some(r => r.hand);
+      for (const id of h.ring) {
+        const s = h.seats[id], p = this.player(id); if (!s || !p) continue;
+        if (s.shown && s.cat != null) {
+          if (s.cat === 9) give(id, 'royal_flush'); else if (s.cat === 8) give(id, 'straight_flush'); else if (s.cat === 7) give(id, 'quads');
+          if (showdown && s.cat >= 6 && !(s.won > 0)) give(id, 'bad_beat');
+        }
+        if (s.won >= bb * 100) give(id, 'monster_pot');
+        if (s.won > 0 && p.borrowedAt != null && h.no - p.borrowedAt <= 3) { give(id, 'back_from_dead'); p.borrowedAt = null; }
+      }
+      return;
+    }
+    if (h.kind === 'blackjack') for (const id of h.order) {
+      const s = h.seats[id], p = this.player(id); if (!s || !p || !(s.wager > 0)) continue;
+      const net = s.ret - s.wager;
+      if (net > 0) p.bjStreak = (p.bjStreak || 0) + 1; else if (net < 0) p.bjStreak = 0;
+      if (p.bjStreak >= 5) { give(id, 'bj_streak'); p.bjStreak = 0; }
+    }
   }
   recordHandStats(h) {
     if (h.kind === 'poker') {
@@ -2456,7 +2594,7 @@ const PRIZE_SPLITS = {
   auto: null, top1: [100], top2: [65, 35], top3: [50, 30, 20], top4: [45, 27, 17, 11], top5: [40, 25, 16, 11, 8], top6: [36, 23, 15, 11, 8, 7],
 };
 function autoSplit(n) { return n <= 4 ? [100] : n <= 7 ? [65, 35] : n <= 12 ? [50, 30, 20] : n <= 20 ? [45, 27, 17, 11] : n <= 35 ? [40, 25, 16, 11, 8] : [36, 23, 15, 11, 8, 7]; }
-const TD_KEYS = ['code','hostId','cfg','status','entrants','level','levelEnds','places','log','chat','pool','botSeq','startedAt','paidOut','watching','moved','handsDone'];
+const TD_KEYS = ['code','hostId','cfg','status','entrants','level','levelEnds','places','log','chat','pool','botSeq','startedAt','paidOut','watching','moved','handsDone','listId'];
 
 class Director {
   constructor(code, hostId, opts = {}) {
@@ -3048,7 +3186,7 @@ window.addEventListener('pagehide', saveNow);
 
 // ---- hosting ----------------------------------------------------------
 function attachTable(t) {
-  App.table = t;
+  App.table = t; t.onAchieve = reportAchieve;
   clearInterval(App.loop);
   App.loop = setInterval(() => { try { t.tick(); } catch (e) { console.error(e); } }, 200);
   clearInterval(App.pingLoop);
@@ -3089,7 +3227,7 @@ async function startHost(cfg) {
   if (cfg.account) {
     try { await openAccountTable(cfg); }
     catch (e) { clearInterval(App.loop); App.table = null; App.mode = null; try { peer.destroy(); } catch (x) {} App.peer = null; closeModal(); return toast(e.message, 6000); }
-  } else if (cfg.listed) setListed(true);
+  } else openRoomRow(App.table, cfg.listed);
   closeModal(); enterTable(); saveNow();
   toast(`Your table is open. Room code ${code}`, 4500);
 }
@@ -3286,16 +3424,17 @@ function cleanup() {
   if (peer) setTimeout(() => { try { peer.destroy(); } catch (e) {} }, 300);
   App.conns.clear(); App.conn = null; App.table = null; App.view = null; App.mode = null;
 }
-function leaveTable() {
+function leaveTable(then) {
+  if (typeof then !== 'function') then = null;
   const T = App.table, tdLive = T && T.kind === 'td' && T.status !== 'done';
   const go = async () => {
     App.leaving = true;
     const scores = App.table ? App.table.scores() : (App.view ? App.view.scores : null);
     if (App.mode === 'client') send({ t: 'leave' });
     if (App.mode === 'host' && T && T.settings && T.settings.account) { busy('Cashing everyone out…'); await closeAccountTable(); closeModal(); }
-    else if (App.mode === 'host' && T && T.listId) DB.rpc('close_table', { p_table: T.listId }).catch(() => {});
+    else if (App.mode === 'host' && T && T.listId && !tdLive) DB.rpc('close_table', { p_table: T.listId }).catch(() => {});
     if ((App.mode === 'host' || App.mode === 'solo') && !tdLive) clearSave();
-    setTimeout(() => { cleanup(); showLobby(); refreshLobby(); if (scores && scores.length) showSummary(scores, 'Your session'); }, 150);
+    setTimeout(() => { cleanup(); showLobby(); refreshLobby(); if (then) then(); else if (scores && scores.length) showSummary(scores, 'Your session'); }, 150);
   };
   if (App.mode === 'host' && tdLive) confirmBox('Leave the Tournament?', 'You are running this tournament. Leaving pauses it for everyone until you reopen it from the lobby.', 'Leave', go);
   else if (App.mode === 'host') confirmBox('Close the Table?', 'You are the host. Leaving closes the table for everyone seated and shows the final scores.', 'Close Table', go);
@@ -3322,6 +3461,7 @@ function meP(v) { return v.players.find(p => p.id === v.me); }
 function kindOf(type) { return GAMES[type].kind; }
 function render() {
   const v = App.view; if (!v) return;
+  applyTableCosmetics(v);
   renderReqBar(v);
   if (v.lobby) return renderTdLobby(v);
   hideTdLobby();
@@ -3472,7 +3612,7 @@ function renderTable(v, type, kind) {
 function plateHTML(v, p, status, timer) {
   const isMe = p.id === v.me;
   const tag = p.bot ? `<span class="tag">${esc((p.style || 'House').toUpperCase())}</span>` : (p.id === v.hostId && App.mode !== 'solo' ? '<span class="tag host">HOST</span>' : '');
-  return `<div class="plate">${tag}<span class="nm">${lookBadge(p)}${esc(p.name)}${isMe ? ' (You)' : ''}</span><div class="ch">${fmt(p.chips)}</div><div class="st">${status || '&nbsp;'}</div>${p.debt > 0 ? `<div class="debtline">Owes ${fmt(p.debt)}</div>` : ''}${timer ? '<div class="tbar" data-timer="1"><i></i></div>' : ''}</div>`;
+  return `<div class="plate">${tag}<span class="nm">${lookBadge(p)}${styledName(p.id, p.name)}${isMe ? ' (You)' : ''}</span>${titleLine(p)}<div class="ch">${fmt(p.chips)}</div><div class="st">${status || '&nbsp;'}</div>${p.debt > 0 ? `<div class="debtline">Owes ${fmt(p.debt)}</div>` : ''}${timer ? '<div class="tbar" data-timer="1"><i></i></div>' : ''}</div>`;
 }
 function seatClasses(v, p, pos, extra) {
   const cls = ['seat']; if (p.id === v.me) cls.push('me');
@@ -3499,16 +3639,17 @@ function pokerSeat(v, p, pos, C) {
   if (s) {
     const stud = isStud(h.type);
     const pick = isMe && h.drawPhase && h.toAct === v.me && !h.busy;
+    const bk = backClass(p.id);
     cards = `<div class="cards n${s.cards.length}${pick ? ' wide' : ''}">` + s.cards.map((x, i) => cardHTML(x.c, {
       key: `${p.id}|${i}|${x.c}`, pick: pick ? i : null,
-      cls: [isMe && stud && !x.up ? 'hole' : '', isMe && s.folded ? 'dim' : '', pick ? 'pick' : '', pick && App.sel.has(i) ? 'sel' : ''].filter(Boolean).join(' '),
+      cls: [x.c === '??' ? bk : '', isMe && stud && !x.up ? 'hole' : '', isMe && s.folded ? 'dim' : '', pick ? 'pick' : '', pick && App.sel.has(i) ? 'sel' : ''].filter(Boolean).join(' '),
     })).join('') + '</div>';
   }
   let status = s ? (s.last || (s.allin ? 'All-in' : '')) : idleStatus(v, p);
   if (s && h.type === 'draw' && s.drew != null && !h.drawPhase && !s.folded && !/^(Draw|Stand)/.test(s.last)) status = (s.last ? s.last + ' · ' : '') + (s.drew ? `Drew ${s.drew}` : 'Pat');
   if (s && h.over && s.won > 0) status = `<span class="won">+${fmt(s.won)}</span>`;
   const hname = s && s.shown && s.handName ? `<div class="hname${s.won > 0 ? ' gold' : ''}">${esc(s.handName)}</div>` : '';
-  let html = `<div class="${cls}" style="left:${pos.x}%;top:${pos.y}%">${cards}${hname}${plateHTML(v, p, status, acting && h.timeLeft != null)}</div>`;
+  let html = `<div class="${cls}" data-pid="${esc(p.id)}" style="left:${pos.x}%;top:${pos.y}%">${cards}${hname}${plateHTML(v, p, status, acting && h.timeLeft != null)}</div>`;
   if (s && s.bet > 0) { const b = lerp(pos, C, App.portrait ? .4 : .42); html += `<div class="bet" style="left:${b.x}%;top:${b.y}%">${stackHTML(s.bet)}<span>${fmt(s.bet)}</span></div>`; }
   if (h && h.button === p.id && !isStud(h.type)) { const dx = App.portrait ? 15 : 8.5; html += `<div class="dbtn" style="left:${pos.x + (pos.x <= 50 ? dx : -dx)}%;top:${pos.y + (pos.y < 35 ? 3 : -3)}%">D</div>`; }
   return html;
@@ -4179,6 +4320,7 @@ function menuSheet() {
     kind === 'poker' && v.settings.allowOdds ? ['odds', 'Odds Helper', App.odds ? 'On' : 'Off'] : null,
     videoAllowed(v) ? ['video', 'Video Chat', Vid.on ? 'On' : 'Off'] : null,
     ['panel', 'Chat, Log & Scores', App.unread ? App.unread + ' new' : ''],
+    App.mode !== 'solo' ? ['invite', 'Invite Friends', ''] : null,
     isHost ? ['settings', 'Table Settings', 'Host'] : null,
     ['sound', 'Sound', App.sound ? 'On' : 'Off'],
     document.fullscreenEnabled && !document.fullscreenElement ? ['full', 'Full Screen', ''] : null,
@@ -4197,6 +4339,7 @@ document.addEventListener('click', e => {
   else if (k === 'sound') $('#btnSound').click();
   else if (k === 'full') goFullscreen();
   else if (k === 'leave') leaveTable();
+  else if (k === 'invite') inviteFriendsModal();
 });
 
 function renderResume() {
@@ -4536,27 +4679,27 @@ function afterSignIn(boot) {
   App.me.id = DB.uid(); App.me.name = DB.profile.username;
   $('#authScreen').classList.add('hidden');
   if (!App.inTable) $('#lobby').classList.remove('hidden');
-  renderAcctBar(); refreshLobby(); processCashQ(); heartbeat();
+  setLook(DB.uid(), DB.profile); renderAcctBar(); refreshLobby(); processCashQ(); heartbeat(); startSocialLoops(); refreshProfile();
   const m = savedMeta();
   if (boot && m && m.hostId === App.me.id && Date.now() - m.savedAt < 5 * 60e3) resumeTable();
   else renderResume();
 }
 async function refreshProfile() {
-  try { await DB.loadProfile(); Looks.set(DB.uid(), { avatar: DB.profile.avatar, color: DB.profile.color }); renderAcctBar(); } catch (e) {}
+  try { await DB.loadProfile(); setLook(DB.uid(), DB.profile); renderAcctBar(); } catch (e) {}
   try { DB.daily = await DB.rpc('daily_status'); renderAcctBar(); } catch (e) {}
 }
 function renderAcctBar() {
   const p = DB.profile; if (!p) return;
   const d = DB.daily, bonus = d && d.amount > 0 ? (d.claimed ? `<button class="btn ghost" disabled title="Come back tomorrow">Bonus claimed ✓</button>` : `<button class="btn primary" id="btnDaily">Claim Daily ${fmt(d.amount)}</button>`) : '';
-  $('#acctBar').innerHTML = `<div><div class="who">${badgeHTML(p, p.id)}<span data-prof="${p.id}" style="cursor:pointer">${esc(p.username)}</span>${p.is_owner ? ' <span class="tag" style="font-size:.55rem;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--gold-lo);color:var(--gold);border-radius:2px;vertical-align:3px">OWNER</span>' : ''}</div>
+  $('#acctBar').innerHTML = `<div><div class="who">${badgeHTML(p, p.id)}<span data-prof="${p.id}" style="cursor:pointer">${nameStyle(p.equipped, p.username)}</span>${p.is_owner ? ' <span class="tag" style="font-size:.55rem;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--gold-lo);color:var(--gold);border-radius:2px;vertical-align:3px">OWNER</span>' : ''}</div>
     <div class="bal">Balance<b>${fmt(p.balance)}</b>${p.debt > 0 ? `<span class="dbt">Owes the Loan Shark ${fmt(p.debt)}</span>` : ''}</div></div>
-    <div class="acts">${bonus}<button class="btn" id="btnBoard">Leaderboard</button><button class="btn ghost" id="btnWallet">History</button>${p.is_owner ? '<button class="btn" id="btnDash">Owner Dashboard</button>' : ''}<button class="btn ghost" id="btnSignOut">Sign Out</button></div>`;
-  $('#btnWallet').onclick = walletModal; $('#btnBoard').onclick = leaderboardModal;
+    <div class="acts">${bonus}<button class="btn" id="btnShop">Shop</button><button class="btn" id="btnFriends">Friends${Social.incoming ? ` <b class="cnt">${Social.incoming}</b>` : ''}</button><button class="btn" id="btnBoard">Leaderboard</button><button class="btn ghost" id="btnWallet">History</button>${p.is_owner ? '<button class="btn" id="btnDash">Owner Dashboard</button>' : ''}<button class="btn ghost" id="btnSignOut">Sign Out</button></div>`;
+  $('#btnWallet').onclick = walletModal; $('#btnBoard').onclick = leaderboardModal; $('#btnShop').onclick = () => shopModal(); $('#btnFriends').onclick = friendsModal;
   if ($('#btnDaily')) $('#btnDaily').onclick = claimDaily;
   $('#btnSignOut').onclick = async () => { await DB.signOut(); onSignedOut('Signed out.'); };
   if ($('#btnDash')) $('#btnDash').onclick = openDashboard;
 }
-const TX_LABEL = { signup: 'Welcome bonus', buyin: 'Table buy-in', cashout: 'Table cash-out', loan: 'Loan Shark loan', refund: 'Refund', gift: 'Gift from the owner', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tournament buy-in', tournament_prize: 'Tournament prize', tournament_refund: 'Tournament refund', forgive: 'Loan forgiven', daily_bonus: 'Daily bonus' };
+const TX_LABEL = { signup: 'Welcome bonus', buyin: 'Table buy-in', cashout: 'Table cash-out', loan: 'Loan Shark loan', refund: 'Refund', gift: 'Gift from the owner', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tournament buy-in', tournament_prize: 'Tournament prize', tournament_refund: 'Tournament refund', forgive: 'Loan forgiven', daily_bonus: 'Daily bonus', shop: 'Shop purchase', season_prize: 'Season prize' };
 async function walletModal() {
   busy('Loading your history…');
   try {
@@ -4571,9 +4714,12 @@ async function walletModal() {
 function heartbeat() {
   if (!DB.signedIn()) return;
   const where = App.inTable ? (App.mode === 'solo' ? 'Solo table' : 'Table ' + App.code) : !$('#dashScreen').classList.contains('hidden') ? 'Dashboard' : 'Lobby';
-  DB.rpc('heartbeat', { p_where: where }).catch(() => {});
+  DB.rpc('heartbeat', { p_where: where, p_status: presenceStatus() }).catch(() => {});
+  DB.rpc('season_tick').catch(() => {});
+  syncAchievements(); pollInvites();
   const T = App.table;
   if (App.mode === 'host' && T && T.kind !== 'td' && (T.dbTable || T.listId)) DB.rpc('table_ping', { p_table: T.dbTable || T.listId, p_players: T.players.filter(p => !p.bot).length, p_game: T.game || T.settings.game }).catch(() => {});
+  if (App.mode === 'host' && T && T.kind === 'td' && T.listId) DB.rpc('table_ping', { p_table: T.listId, p_players: null, p_game: null }).catch(() => {});
   if (App.mode === 'host' && T && T.kind === 'td' && T.cfg.dbId && T.status !== 'done') DB.rpc('tournament_ping', { p_tid: T.cfg.dbId }).catch(() => {});
 }
 setInterval(heartbeat, 45000);
@@ -4588,14 +4734,15 @@ async function refreshLobby() {
     const me = DB.uid();
     const [rows, listed, stuck] = await Promise.all([
       DB.select('tournaments', 'select=*,tournament_entries(user_id),tournament_invites(user_id)&status=in.(registering,open,running)&order=created_at.desc&limit=40'),
-      DB.select('casino_tables', 'select=id,code,game,players,stakes,account,host_id,last_active,profiles!host_id(username,avatar,color)&listed=eq.true&status=eq.open&order=last_active.desc&limit=30').catch(() => []),
+      DB.select('casino_tables', 'select=id,code,game,players,stakes,account,host_id,last_active,profiles!host_id(username,avatar,color,equipped)&listed=eq.true&status=eq.open&order=last_active.desc&limit=30').catch(() => []),
       seatsHTML(me),
     ]);
     const mine = rows.filter(t => !t.invite_only || t.host_id === me || t.tournament_entries.some(e => e.user_id === me) || t.tournament_invites.some(i => i.user_id === me));
     App.lobbyTourneys = mine;
     // listed tables: only ones whose host checked in during the last 3 minutes
     const live = listed.filter(t => t.host_id !== me && Date.now() - new Date(t.last_active).getTime() < 180000);
-    for (const t of live) if (t.profiles) Looks.set(t.host_id, { avatar: t.profiles.avatar, color: t.profiles.color });
+    for (const t of live) if (t.profiles) setLook(t.host_id, t.profiles);
+    await refreshFriends(true);
     const tables = '<h3>Open Tables</h3>' + (live.length ? live.map(t => {
       const g = GAMES[t.game], full = t.players >= MAXSEATS;
       return `<div class="trow"><div><div class="tn">${esc(g ? g.name : t.game)}${t.account ? '<span class="tag live">Account chips</span>' : '<span class="tag">Play money</span>'}</div>
@@ -4619,7 +4766,7 @@ async function refreshLobby() {
       return `<div class="trow"><div><div class="tn">${esc(t.name)}${t.site_wide ? '<span class="tag">Site-wide</span>' : ''}${paused ? '<span class="tag">Paused</span>' : running ? '<span class="tag live">Live</span>' : open ? '<span class="tag live">Seating now</span>' : ''}${t.invite_only ? '<span class="tag">Invite only</span>' : ''}</div>
         <div class="td">${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)} · ${t.buy_in ? 'Buy-in ' + fmt(t.buy_in) : 'Free entry'} · Prize pool ${fmt(t.pool)} · ${n}/${t.max_players} entered${when ? ' · ' + when : ''}${entered ? ' · <b style="color:var(--gold-hi)">You are registered</b>' : ''}${pausedNote}</div></div><div>${btn}</div></div>`;
     }).join('') : '<div class="sub" style="margin:0">No tournaments right now. Host one, or wait for an invite.</div>');
-    box.innerHTML = stuck + tables + tours;
+    box.innerHTML = friendsLobbyHTML() + stuck + tables + tours;
   } catch (e) { box.innerHTML = `<h3>Tournaments</h3><div class="sub" style="margin:0">${esc(e.message)}</div>`; }
 }
 // chips still sitting at an account table you left without cashing out (host vanished, browser closed…)
@@ -4884,7 +5031,7 @@ async function startTourneyHost(cfg, opts = {}) {
   if (opts.hostPlays !== false) td.join(App.me.id, App.me.name);
   td.addLog(`${cfg.name} is open. Share room code ${code}.`);
   attachTable(td); td.setPeerId(App.me.id, peer.id); wirePeer(peer);
-  closeModal(); enterTable(); saveNow(); refreshProfile();
+  closeModal(); enterTable(); saveNow(); refreshProfile(); openRoomRow(td, false);
   toast(`Tournament room open. Room code ${code}`, 5000);
 }
 async function openSiteTourney(row) {
@@ -5003,7 +5150,8 @@ async function loadDashboard() {
       DB.select('table_seats', 'select=table_id,user_id,bought_in&status=eq.seated'),
       DB.select('tournaments', 'select=*,tournament_entries(user_id,paid,place,prize),tournament_invites(user_id)&order=created_at.desc&limit=30'),
     ]);
-    Dash.data = { stats, players, txs, tables, seats, tourneys };
+    const season = await DB.rpc('season_info').catch(() => null);
+    Dash.data = { stats, players, txs, tables, seats, tourneys, season };
     renderDashboard();
   } catch (e) { $('#dash').innerHTML = `<div class="panel"><h3 style="margin:0 0 8px;font-family:var(--serif);color:var(--gold-hi);font-weight:400">Could not load the dashboard</h3><div class="sub">${esc(e.message)}</div></div>`; }
 }
@@ -5013,12 +5161,12 @@ function renderDashboard() {
   const { stats: s, players, txs, tables, seats, tourneys } = Dash.data;
   const nameOfId = id => { const p = players.find(x => x.id === id); return p ? p.username : '—'; };
   const tile = (k, v, cls) => `<div class="tile"><div class="k">${k}</div><div class="v ${cls || ''}">${v}</div></div>`;
-  const tiles = `<div class="tiles">${tile('Live players', fmt(s.live), 'live')}${tile('Accounts', fmt(s.players))}${tile('Open tables', fmt(s.open_tables))}${tile('Chips in accounts', fmt(s.in_accounts))}${tile('Chips at tables', fmt(s.at_tables))}${tile('In tournament pools', fmt(s.in_tournaments))}${tile('The Bank', fmt(s.bank))}${tile('Loan Shark debt', fmt(s.debt))}${tile('Flagged (7 days)', fmt(s.flagged))}<div class="tile"><div class="k">Daily bonus</div><div class="v">${s.daily_bonus ? fmt(s.daily_bonus) : 'Off'} <button class="btn ghost" id="dDaily" style="font-size:.6rem;padding:3px 8px;vertical-align:4px">Change</button></div></div></div>`;
-  const prow = p => `<tr><td><span class="dot${isLive(p) ? ' on' : ''}"></span>${esc(p.username)}${p.is_owner ? ' <em style="color:var(--gold);font-style:normal;font-size:.7em">owner</em>' : ''}<div style="font-size:.68rem;color:var(--muted)">${isLive(p) ? esc(p.location || 'Online') : 'Last seen ' + ago(p.last_seen)}</div></td><td class="num">${fmt(p.balance)}</td><td class="num" style="color:${p.debt ? '#f0b8c1' : 'inherit'}">${p.debt ? fmt(p.debt) : '—'}</td><td class="num"><button class="btn" data-dgive="${p.id}">Give / Take</button>${p.debt ? ` <button class="btn ghost" data-dforgive="${p.id}">Forgive</button>` : ''}</td></tr>`;
+  const tiles = `<div class="tiles">${tile('Live players', fmt(s.live), 'live')}${tile('Accounts', fmt(s.players))}${tile('Open tables', fmt(s.open_tables))}${tile('Chips in accounts', fmt(s.in_accounts))}${tile('Chips at tables', fmt(s.at_tables))}${tile('In tournament pools', fmt(s.in_tournaments))}${tile('The Bank', fmt(s.bank))}${tile('Loan Shark debt', fmt(s.debt))}${tile('Flagged (7 days)', fmt(s.flagged))}${tile('Spent in shop', fmt(s.shop_spent || 0))}<div class="tile"><div class="k">Daily bonus</div><div class="v">${s.daily_bonus ? fmt(s.daily_bonus) : 'Off'} <button class="btn ghost" id="dDaily" style="font-size:.6rem;padding:3px 8px;vertical-align:4px">Change</button></div></div></div>`;
+  const prow = p => `<tr><td><span class="dot${isLive(p) ? ' on' : ''}"></span>${esc(p.username)}${p.is_owner ? ' <em style="color:var(--gold);font-style:normal;font-size:.7em">owner</em>' : ''}<div style="font-size:.68rem;color:var(--muted)">${isLive(p) ? esc(p.location || 'Online') : 'Last seen ' + ago(p.last_seen)}</div></td><td class="num">${fmt(p.balance)}</td><td class="num" style="color:${p.debt ? '#f0b8c1' : 'inherit'}">${p.debt ? fmt(p.debt) : '—'}</td><td class="num"><button class="btn" data-dgive="${p.id}">Give / Take</button> <button class="btn ghost" data-ditem="${p.id}">Give Item</button>${p.debt ? ` <button class="btn ghost" data-dforgive="${p.id}">Forgive</button>` : ''}</td></tr>`;
   const players_ = `<div class="dsec"><div class="panel"><h3>Players <span><button class="btn" id="dMint">Add Chips to the Bank</button> <button class="btn" id="dGiveAll">Gift Everyone</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>Player</th><th class="num">Balance</th><th class="num">Owes</th><th class="num"></th></tr>${players.map(prow).join('')}</table></div></div></div>`;
   const tsum = id => seats.filter(x => x.table_id === id).reduce((a, x) => a + Number(x.bought_in), 0);
   const tbl = `<div class="dsec"><div class="panel"><h3>Open Tables</h3>${tables.length ? `<table class="dtable"><tr><th>Table</th><th>Host</th><th class="num">Bought in</th><th>Active</th><th class="num"></th></tr>${tables.map(t => `<tr><td>${esc(t.code)} · ${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)}</td><td>${esc(t.profiles ? t.profiles.username : '')}</td><td class="num">${fmt(tsum(t.id))}</td><td>${ago(t.last_active)}</td><td class="num"><button class="btn ghost" data-drefund="${t.id}">Refund &amp; Close</button></td></tr>`).join('')}</table>` : '<div class="sub" style="margin:0">No account-chip tables are open.</div>'}<div class="sub" style="margin:10px 0 0">Use Refund &amp; Close only for a table whose host disappeared: it returns everyone's buy-in.</div></div></div>`;
-  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
+  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', shop: 'Shop', season_prize: 'Season prize', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
   const list = Dash.txFilter === 'flagged' ? txs.filter(t => t.flagged) : txs;
   const tx = `<div class="dsec"><div class="panel"><h3>Transactions <span><button class="btn ghost${Dash.txFilter === 'all' ? ' on' : ''}" data-dtx="all">All</button><button class="btn ghost${Dash.txFilter === 'flagged' ? ' on' : ''}" data-dtx="flagged">Flagged</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>When</th><th>Player</th><th>What</th><th class="num">Player</th><th class="num">Bank</th></tr>${list.map(t => `<tr class="${t.flagged ? 'flag' : ''}"><td>${ago(t.created_at)}</td><td>${esc(t.profiles ? t.profiles.username : '—')}</td><td>${esc(kinds[t.kind] || t.kind)}<div style="font-size:.68rem;color:var(--muted)">${esc(t.note || '')}</div>${t.flagged ? `<button class="btn ghost" data-dclear="${t.id}">Mark reviewed</button>` : ''}</td><td class="num">${t.amount ? (t.amount > 0 ? '+' : '−') + fmt(Math.abs(t.amount)) : ''}</td><td class="num">${t.bank_delta ? (t.bank_delta > 0 ? '+' : '−') + fmt(Math.abs(t.bank_delta)) : ''}</td></tr>`).join('') || '<tr><td colspan="5">Nothing here.</td></tr>'}</table></div><div class="sub" style="margin:10px 0 0">Flagged: unusually large cash-outs. A flag isn't proof of cheating, just worth a look.</div></div></div>`;
   const st = { registering: 'Registration open', open: 'Room open — seating', running: 'Running', done: 'Finished', cancelled: 'Cancelled' };
@@ -5030,7 +5178,16 @@ function renderDashboard() {
     return `<div class="trow"><div><div class="tn">${esc(t.name)}${t.site_wide ? '<span class="tag">Site-wide</span>' : ''}${t.invite_only ? '<span class="tag">Invite only</span>' : ''}${paused ? '<span class="tag">Paused · host away ' + ago(t.last_active) + '</span>' : ''}</div><div class="td">${st[t.status] || t.status} · ${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)} · ${n}/${t.max_players} entered · ${t.tournament_invites.length} invited · Buy-in ${fmt(t.buy_in)} · Pool ${fmt(t.pool)}${t.guarantee ? ` (guarantee ${fmt(t.guarantee)})` : ''}${t.starts_at ? ' · ' + new Date(t.starts_at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''}${winners ? '<br>' + winners : ''}${t.host_id !== DB.uid() ? ' · hosted by ' + esc(nameOfId(t.host_id)) : ''}</div></div><div>${t.host_id === DB.uid() || t.site_wide ? acts : (t.status !== 'done' && t.status !== 'cancelled' ? (t.status === 'running' ? (paused ? `<button class="btn ghost danger" data-dstale="${t.id}">Refund Everyone</button>` : '') : `<button class="btn ghost danger" data-dcancel="${t.id}">Cancel &amp; Refund</button>`) : '')}</div></div>`;
   };
   const tour = `<div class="dsec"><div class="panel"><h3>Tournaments <span><button class="btn primary" id="dNewT">Create Site-wide Tournament</button></span></h3>${tourneys.length ? tourneys.map(trow).join('') : '<div class="sub" style="margin:0">No tournaments yet.</div>'}</div></div>`;
-  $('#dash').innerHTML = tiles + `<div class="dgrid"><div>${players_}${tour}</div><div>${tbl}${tx}</div></div>`;
+  const S = Dash.data.season || {}, se = S.season;
+  const season = `<div class="dsec"><div class="panel"><h3>Season${se ? ' ' + se.number : ''} <span><button class="btn" id="dSeasonCfg">Settings</button> <button class="btn ghost danger" id="dSeasonEnd">End Now &amp; Pay Out</button></span></h3>
+    ${se ? `<div class="sub" style="margin:0 0 8px">Ends ${new Date(se.ends_at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} (in ${timeLeft(se.ends_at)}) · Prizes ${(se.prizes || []).map(fmt).join(' / ') || 'none'} · Seasons last ${s.season_days || 14} days</div>
+    <table class="dtable">${(S.standings || []).slice(0, 5).map(r => `<tr><td>${r.rk}</td><td>${esc(r.username)}</td><td class="num">${(+r.points > 0 ? '+' : '') + fmt(+r.points)}</td></tr>`).join('') || '<tr><td>No points yet this season.</td></tr>'}</table>` : '<div class="sub" style="margin:0">No season yet.</div>'}</div></div>`;
+  const shop = `<div class="dsec"><div class="panel"><h3>Shop <span><button class="btn" id="dShop">Manage Items &amp; Prices</button></span></h3><div class="sub" style="margin:0">${fmt(s.shop_spent || 0)} chips have come back to the Bank through the shop. Use <b>Give Item</b> on a player to hand out any item, including exclusives.</div></div></div>`;
+  $('#dash').innerHTML = tiles + `<div class="dgrid"><div>${players_}${season}${tour}</div><div>${tbl}${shop}${tx}</div></div>`;
+  $('#dSeasonCfg').onclick = seasonCfgModal; $('#dShop').onclick = shopAdminModal;
+  $('#dSeasonEnd').onclick = () => confirmBox('End the season now?', 'Points are final, the top 3 are paid from the Bank and get their trophies, and the next season starts right away.', 'End Season', async () => {
+    try { await DB.rpc('admin_end_season'); toast('Season ended and paid out.'); loadDashboard(); } catch (e) { toast(e.message, 5000); }
+  });
   $('#dDaily').onclick = dailyModal; $('#dMint').onclick = mintModal; $('#dNewT').onclick = newTourneyModal; $('#dGiveAll').onclick = giveAllModal;
 }
 function giveModal(uid) {
@@ -5140,18 +5297,73 @@ document.addEventListener('click', e => {
     try { await DB.rpc('refund_stale_tournament', { p_tid: b.dataset.dstale }); toast('Refunded.'); loadDashboard(); } catch (err) { toast(err.message, 5000); }
   });
 });
+
+function seasonCfgModal() {
+  const st = Dash.data.stats, se = (Dash.data.season || {}).season, pz = (se && se.prizes) || [25000, 10000, 5000];
+  openModal(`<h2>Season Settings</h2><div class="sub">Length applies from the next season. Prize changes apply to the current season too. Prizes are paid from the Bank.</div>
+    <label class="field"><span>Season length (days)</span><input id="sDays" type="number" min="1" max="90" value="${st.season_days || 14}"></label>
+    <div class="row2"><label class="field"><span>1st place</span><input id="sP1" type="number" min="0" value="${pz[0] || 0}"></label><label class="field"><span>2nd place</span><input id="sP2" type="number" min="0" value="${pz[1] || 0}"></label></div>
+    <label class="field"><span>3rd place</span><input id="sP3" type="number" min="0" value="${pz[2] || 0}"></label>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="sGoS">Save</button></div>`);
+  $('#sGoS').onclick = async () => {
+    const p = ['#sP1', '#sP2', '#sP3'].map(x => Math.max(0, Math.floor(+$(x).value) || 0));
+    try { await DB.rpc('admin_season_config', { p_days: Math.floor(+$('#sDays').value) || 14, p_prizes: p }); closeModal(); toast('Season settings saved.'); loadDashboard(); } catch (e) { toast(e.message, 5000); }
+  };
+}
+async function shopAdminModal() {
+  busy('Loading the shop…');
+  let items;
+  try { items = await DB.select('shop_items', 'select=*&order=sort'); } catch (e) { closeModal(); return toast(e.message, 5000); }
+  Dash.shopItems = items;
+  const cat = { back: 'Card back', felt: 'Felt', symbol: 'Symbol', ring: 'Ring', name: 'Name style', title: 'Title', effect: 'Win effect' };
+  openModal(`<h2>Shop Items</h2><div class="sub">Change prices or take items off sale. Exclusive items can't be bought; you can still give them out.</div>
+    <div class="scrollbox" style="max-height:56vh"><table class="dtable">${items.map(i => `<tr><td>${esc(i.name)}<div style="font-size:.68rem;color:var(--muted)">${cat[i.category] || i.category}${i.exclusive ? ' · exclusive' : ''}</div></td><td class="num">${i.exclusive ? '—' : `<input type="number" min="0" step="500" value="${i.price}" data-sp="${i.id}" style="width:110px">`}</td><td><label class="chk" style="margin:0"><input type="checkbox" data-sa="${i.id}"${i.active ? ' checked' : ''}${i.exclusive ? ' disabled' : ''}> On sale</label></td></tr>`).join('')}</table></div>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="shSave">Save Changes</button></div>`);
+  $('#shSave').onclick = async () => {
+    let n = 0;
+    try {
+      for (const i of items) {
+        if (i.exclusive) continue;
+        const price = Math.max(0, Math.floor(+document.querySelector(`[data-sp="${i.id}"]`).value) || 0), active = document.querySelector(`[data-sa="${i.id}"]`).checked;
+        if (price !== +i.price || active !== i.active) { await DB.rpc('admin_shop_update', { p_item: i.id, p_price: price, p_active: active }); n++; }
+      }
+      closeModal(); toast(n ? `Updated ${n} item${n > 1 ? 's' : ''}.` : 'No changes.'); loadDashboard();
+    } catch (e) { toast(e.message, 5000); }
+  };
+}
+async function giveItemModal(uid) {
+  const p = Dash.data.players.find(x => x.id === uid); if (!p) return;
+  let items = Dash.shopItems;
+  if (!items) { try { items = Dash.shopItems = await DB.select('shop_items', 'select=*&order=sort'); } catch (e) { return toast(e.message, 5000); } }
+  openModal(`<h2>Give an Item to ${esc(p.username)}</h2><div class="sub">It goes straight into their Owned items. Free for them, nothing comes out of the Bank.</div>
+    <label class="field"><span>Item</span><select id="giItem">${items.map(i => `<option value="${i.id}">${esc(i.name)}${i.exclusive ? ' (exclusive)' : ''}</option>`).join('')}</select></label>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="giGo">Give</button></div>`);
+  $('#giGo').onclick = async () => {
+    try { await DB.rpc('admin_grant_item', { p_user: uid, p_item: $('#giItem').value }); closeModal(); toast('Item given.'); } catch (e) { toast(e.message, 5000); }
+  };
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ditem]'); if (b) giveItemModal(b.dataset.ditem); });
 // =====================================================================
-//  SOCIAL: player looks, profiles, leaderboard, daily bonus, listed tables
+//  SOCIAL: player looks, profiles, leaderboard + seasons, daily bonus, listed tables
 // =====================================================================
 const LOOK_COLORS = { gold: '#d4af37', crimson: '#b3263a', emerald: '#1f8a5b', sapphire: '#2f63b8', amethyst: '#7a4bb0', silver: '#a9b0b8', copper: '#b8733d', ivory: '#e8dfc8' };
 const LOOK_SYMBOLS = ['♠', '♥', '♦', '♣', '★', '♛', '♚', '♞', '☘', '✦', '☀', '☾', '⚡', '♜', '⚓', '✿'];
+const TITLE_NAMES = { title_regular: 'Regular', title_favorite: 'House Favorite', title_highroller: 'High Roller', title_shark: 'The Shark', title_whale: 'Whale', title_royal: 'Royal', title_legend: 'Tournament Legend', title_millionaire: 'Millionaire', title_comeback: 'Comeback Kid', title_champion: 'Season Champion' };
 const Looks = new Map();
 const isUid = id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
+const lookOf = id => Looks.get(id) || null;
+const eqOf = id => { const l = Looks.get(id); return (l && l.equipped) || {}; };
+function setLook(id, r) { if (id && r) Looks.set(id, { avatar: r.avatar, color: r.color, equipped: r.equipped || {} }); }
 function badgeHTML(look, id, big) {
-  const l = look || {}, c = LOOK_COLORS[l.color] || LOOK_COLORS.gold;
-  return `<span class="av${big ? ' big' : ''}" style="--avc:${c}"${id ? ` data-prof="${esc(id)}" title="View profile"` : ''}>${esc(l.avatar || '♠')}</span>`;
+  const l = look || {}, c = LOOK_COLORS[l.color] || LOOK_COLORS.gold, ring = l.equipped && l.equipped.ring;
+  return `<span class="av${big ? ' big' : ''}${ring ? ' rg ' + esc(ring) : ''}" style="--avc:${c}"${id ? ` data-prof="${esc(id)}" title="View profile"` : ''}>${esc(l.avatar || '♠')}</span>`;
 }
-// badge for a seated player; looks are fetched in the background the first time we see someone
+function nameStyle(eq, name) { return `<span class="nmx${eq && eq.name ? ' ' + esc(eq.name) : ''}">${esc(name)}</span>`; }
+function styledName(id, name) { return isUid(id) ? nameStyle(eqOf(id), name) : esc(name); }
+function titleOf(eq) { return eq && eq.title ? TITLE_NAMES[eq.title] || '' : ''; }
+function titleLine(p) { const t = !p.bot && isUid(p.id) ? titleOf(eqOf(p.id)) : ''; return t ? `<div class="ptitle">${esc(t)}</div>` : ''; }
+function backClass(id) { const b = eqOf(id).back; return b ? 'bk ' + b : ''; }
+// a seated player's badge; looks are fetched in the background the first time we see someone
 let looksWant = new Set(), looksTimer = null;
 function lookBadge(p) {
   if (!p || p.bot || !isUid(p.id)) return '';
@@ -5164,10 +5376,25 @@ async function fetchLooks() {
   if (!ids.length || !DB.signedIn()) return;
   for (const id of ids) Looks.set(id, null);
   try {
-    const rows = await DB.select('profiles', `select=id,avatar,color&id=in.(${ids.join(',')})`);
-    for (const r of rows) Looks.set(r.id, { avatar: r.avatar, color: r.color });
+    const rows = await DB.select('profiles', `select=id,avatar,color,equipped&id=in.(${ids.join(',')})`);
+    for (const r of rows) setLook(r.id, r);
     if (App.inTable && App.view) render();
   } catch (e) { for (const id of ids) Looks.delete(id); }
+}
+// refresh everyone at the table now and then, so new purchases show up
+setInterval(() => {
+  if (!App.inTable || !App.view || !DB.signedIn()) return;
+  for (const p of App.view.players) if (!p.bot && isUid(p.id) && p.id !== DB.uid()) { Looks.delete(p.id); looksWant.add(p.id); }
+  fetchLooks();
+}, 90000);
+function applyTableCosmetics(v) {
+  const wrap = $('#tableWrap'); if (!wrap) return;
+  const host = v.hostId && isUid(v.hostId) ? v.hostId : null;
+  if (host && Looks.get(host) === undefined) lookBadge({ id: host });
+  const felt = host ? eqOf(host).felt || '' : '';
+  if (wrap.dataset.felt !== felt) wrap.dataset.felt = felt;
+  try { maybeWinFx(v); } catch (e) {}
+  const ib = $('#btnInviteT'); if (ib) ib.classList.toggle('hidden', App.mode === 'solo' || !DB.signedIn());
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-prof]'); if (!t || !DB.signedIn()) return;
@@ -5176,24 +5403,45 @@ document.addEventListener('click', e => {
 
 // ---------- profiles ----------
 const signedFmt = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+const ordinalW = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
 async function profileModal(id) {
   busy('Loading player…');
-  let p;
-  try { p = await DB.rpc('player_profile', { p_user: id }); } catch (e) { closeModal(); return toast(e.message, 5000); }
+  let p, cat = null;
+  try {
+    p = await DB.rpc('player_profile', { p_user: id });
+    if (p && id === DB.uid()) cat = await DB.rpc('shop_catalog');
+  } catch (e) { closeModal(); return toast(e.message, 5000); }
   if (!p) { closeModal(); return toast('That player could not be found.'); }
-  Looks.set(id, { avatar: p.avatar, color: p.color });
-  const self = id === DB.uid();
+  setLook(id, p);
+  const self = p.relation === 'self', eq = p.equipped || {};
   const stat = (k, v, cls) => `<div class="pstat"><div class="k">${k}</div><div class="v ${cls || ''}">${v}</div></div>`;
   const tnet = +p.table_net;
-  openModal(`<div class="phead"><span id="pBadge">${badgeHTML(p, null, true)}</span><div><h2 style="margin:0">${esc(p.username)}${p.is_owner ? ' <span class="otag">OWNER</span>' : ''}</h2>
+  const ownedSyms = cat ? cat.items.filter(i => i.category === 'symbol' && i.owned).map(i => i.data.char) : [];
+  const trophies = (p.trophies || []).map(t => `<span class="trophy p${t.place}">${['🏆', '🥈', '🥉'][t.place - 1] || '🏅'} Season ${t.season} ${t.place === 1 ? 'Champion' : ordinalW(t.place)}</span>`).join('');
+  const achs = p.achievements || [];
+  const rel = { none: `<button class="btn" id="pFriend">Add Friend</button>`, sent: `<button class="btn ghost" disabled>Request Sent</button>`, received: `<button class="btn primary" id="pAccept">Accept Friend Request</button>`, friends: `<span class="fr-ok">✓ Friends</span><button class="btn ghost" id="pUnfriend">Remove</button>`, blocked: `<button class="btn ghost" id="pUnblock">Unblock</button>` }[p.relation] || '';
+  openModal(`<div class="phead"><span id="pBadge">${badgeHTML(p, null, true)}</span><div><h2 style="margin:0">${nameStyle(eq, p.username)}${p.is_owner ? ' <span class="otag">OWNER</span>' : ''}</h2>
+      ${titleOf(eq) ? `<div class="ptitle big">${esc(titleOf(eq))}</div>` : ''}
       <div class="sub" style="margin:4px 0 0"><span class="dot${p.online ? ' on' : ''}"></span>${p.online ? 'Online now' : 'Offline'} · Member since ${new Date(p.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</div></div></div>
+    ${trophies ? `<div class="trophies">${trophies}</div>` : ''}
+    ${!self ? `<div class="prel">${rel}${p.relation !== 'blocked' ? '<button class="btn ghost" id="pBlock">Block</button>' : ''}</div>` : ''}
     <div class="pstats">${stat('Chips', fmt(p.balance))}${+p.debt ? stat('Owes the Loan Shark', fmt(p.debt), 'neg') : ''}${stat('Tables played', fmt(p.tables))}${stat('Table results', signedFmt(tnet), tnet > 0 ? 'pos' : tnet < 0 ? 'neg' : '')}${stat('Biggest win', +p.biggest > 0 ? fmt(p.biggest) : '—')}${stat('Tournaments', fmt(p.tournaments))}${stat('Tournament wins', fmt(p.wins))}${stat('Cashes', fmt(p.cashes))}${stat('Prize money', fmt(p.prizes))}</div>
-    ${self ? `<div class="sect">Your look</div><div class="sub" style="margin:0 0 8px">Your symbol shows next to your name at the table and on the leaderboard.</div>
-      <div class="symgrid">${LOOK_SYMBOLS.map(x => `<button class="sym${x === p.avatar ? ' on' : ''}" data-sym="${x}">${x}</button>`).join('')}</div>
+    <div class="sect">Achievements · ${achs.length} of ${p.achievement_total} <button class="btn ghost" id="pAllAch" style="float:right;font-size:.6rem;padding:3px 8px">See All</button></div>
+    <div class="achrow">${achs.length ? achs.map(a => `<span class="achi" title="${esc(a.name)}: ${esc(a.description)}">${esc(a.icon)}</span>`).join('') : '<div class="sub" style="margin:0">None yet.</div>'}</div>
+    ${self ? `<div class="sect">Your look</div><div class="sub" style="margin:0 0 8px">Your symbol shows next to your name at the table and on the leaderboard. Rings, name styles, titles, card backs and felts are in the <a href="#" id="pShop">Shop</a>.</div>
+      <div class="symgrid">${LOOK_SYMBOLS.concat(ownedSyms).map(x => `<button class="sym${x === p.avatar ? ' on' : ''}${ownedSyms.includes(x) ? ' prem' : ''}" data-sym="${x}">${x}</button>`).join('')}</div>
       <div class="colgrid">${Object.entries(LOOK_COLORS).map(([k, c]) => `<button class="col${k === p.color ? ' on' : ''}" data-col="${k}" title="${k}" style="background:${c}"></button>`).join('')}</div>` : ''}
     <div class="mfoot">${self ? '<button class="btn" id="pSave">Save Look</button>' : ''}<button class="btn primary" data-close>Done</button></div>`);
+  $('#pAllAch').onclick = () => achievementsModal(id, p.username);
+  const act = async (fn, msg) => { try { await fn(); if (msg) toast(msg); profileModal(id); refreshFriends(); } catch (e) { toast(e.message, 5000); } };
+  if ($('#pFriend')) $('#pFriend').onclick = () => act(() => DB.rpc('friend_request', { p_username: p.username }), 'Friend request sent.');
+  if ($('#pAccept')) $('#pAccept').onclick = () => act(() => DB.rpc('friend_respond', { p_user: id, p_accept: true }), `You and ${p.username} are now friends.`);
+  if ($('#pUnfriend')) $('#pUnfriend').onclick = () => act(() => DB.rpc('friend_remove', { p_user: id }), 'Removed.');
+  if ($('#pUnblock')) $('#pUnblock').onclick = () => act(() => DB.rpc('block_user', { p_user: id, p_block: false }), 'Unblocked.');
+  if ($('#pBlock')) $('#pBlock').onclick = () => confirmBox(`Block ${p.username}?`, 'They are removed from your friends and can no longer send you requests or invites.', 'Block', () => act(() => DB.rpc('block_user', { p_user: id, p_block: true }), 'Blocked.'));
   if (!self) return;
-  const pick = { avatar: p.avatar, color: p.color };
+  $('#pShop').onclick = e => { e.preventDefault(); shopModal(); };
+  const pick = { avatar: p.avatar, color: p.color, equipped: eq };
   const sync = () => {
     $('#pBadge').innerHTML = badgeHTML(pick, null, true);
     document.querySelectorAll('[data-sym]').forEach(b => b.classList.toggle('on', b.dataset.sym === pick.avatar));
@@ -5204,28 +5452,52 @@ async function profileModal(id) {
   $('#pSave').onclick = async () => {
     try {
       await DB.rpc('set_look', { p_avatar: pick.avatar, p_color: pick.color });
-      Looks.set(id, { ...pick }); Object.assign(DB.profile, pick); renderAcctBar(); closeModal(); toast('Look saved.');
+      setLook(id, pick); Object.assign(DB.profile, { avatar: pick.avatar, color: pick.color }); renderAcctBar(); closeModal(); toast('Look saved.');
     } catch (e) { toast(e.message, 5000); }
   };
 }
 
-// ---------- leaderboard ----------
-const LB_TABS = [['richest', 'Richest', 'Chips in the account, minus any Loan Shark debt'], ['weekly', 'Biggest Win This Week', 'Best single table or tournament result in the last 7 days'], ['champions', 'Champions', 'Tournament wins']];
-let lbData = null, lbTab = 'richest';
+// ---------- leaderboard + seasons ----------
+const LB_TABS = [['season', 'Season', ''], ['richest', 'Richest', 'Chips in the account, minus any Loan Shark debt'], ['weekly', 'Biggest Win', 'Best single table or tournament result in the last 7 days'], ['champions', 'Champions', 'Tournament wins'], ['friends', 'Friends', 'You and your friends, by chips']];
+let lbData = null, lbSeason = null, lbTab = 'season';
 async function leaderboardModal() {
   busy('Loading the leaderboard…');
-  try { lbData = await DB.rpc('leaderboard'); } catch (e) { closeModal(); return toast(e.message, 5000); }
-  for (const k of ['richest', 'weekly', 'champions']) for (const r of lbData[k] || []) Looks.set(r.id, { avatar: r.avatar, color: r.color });
+  try {
+    DB.rpc('season_tick').catch(() => {});
+    [lbData, lbSeason] = await Promise.all([DB.rpc('leaderboard'), DB.rpc('season_info')]);
+  } catch (e) { closeModal(); return toast(e.message, 5000); }
+  for (const k of ['richest', 'weekly', 'champions', 'friends']) for (const r of lbData[k] || []) setLook(r.id, r);
+  for (const r of (lbSeason && lbSeason.standings) || []) setLook(r.id, r);
   drawLeaderboard();
 }
+function timeLeft(t) {
+  const s = Math.max(0, (new Date(t).getTime() - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+}
+function lbRows(rows, val, empty) {
+  const me = DB.uid();
+  return `<div class="scrollbox"><table class="dtable lb">${rows.length ? rows.map((r, i) => { const rk = r.rk != null ? +r.rk : i + 1; return `<tr class="${r.id === me ? 'me' : ''}" data-prof="${r.id}"><td class="rk">${rk <= 3 ? ['🥇', '🥈', '🥉'][rk - 1] : rk}</td><td>${badgeHTML(r)}${nameStyle(r.equipped, r.username)}${titleOf(r.equipped) ? `<span class="lbt">${esc(titleOf(r.equipped))}</span>` : ''}</td><td class="num">${val(r)}</td></tr>`; }).join('')
+    : `<tr><td>${empty}</td></tr>`}</table></div>`;
+}
 function drawLeaderboard() {
-  const tab = LB_TABS.find(t => t[0] === lbTab), rows = lbData[lbTab] || [], me = DB.uid();
-  const val = r => lbTab === 'champions' ? `${fmt(r.amount)} win${+r.amount === 1 ? '' : 's'}` : (lbTab === 'weekly' ? '+' : '') + fmt(r.amount);
+  const tab = LB_TABS.find(t => t[0] === lbTab);
+  let body;
+  if (lbTab === 'season') {
+    const S = lbSeason || {}, se = S.season, prizes = (se && se.prizes) || [];
+    body = se ? `<div class="seasonhd"><div><div class="sn">Season ${se.number}</div><div class="sub" style="margin:2px 0 0">Ends in <b>${timeLeft(se.ends_at)}</b> · ${new Date(se.ends_at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div></div>
+        <div class="prz">${prizes.map((x, i) => `<span>${['🥇', '🥈', '🥉'][i]} ${fmt(x)}</span>`).join('')}</div></div>
+      <div class="sub" style="margin:8px 0">Points = chips won or lost at account tables and tournaments this season, plus finish bonuses (1st +500, 2nd +300, 3rd +150, any other cash +100). Balances never reset. The top 3 win chips and a Laurel Wreath, and the champion gets the Champion's Back and title.${S.me ? ` <b style="color:var(--gold-hi)">You: ${signedFmt(+S.me.points)} · ${ordinalW(+S.me.rank)}</b>` : ''}</div>
+      ${lbRows(S.standings || [], r => signedFmt(+r.points), 'No points yet this season. Play an account table or a tournament.')}
+      ${(S.hall || []).length ? `<div class="sect">Hall of Fame</div><div class="hall">${S.hall.map(h => `<div class="hrow"><b>Season ${h.number}</b>${h.winners.length ? h.winners.map(w => `<span data-prof="${w.id}">${['🏆', '🥈', '🥉'][w.place - 1]} ${esc(w.username)}</span>`).join('') : '<span style="color:var(--muted)">No winners</span>'}</div>`).join('')}</div>` : ''}`
+      : '<div class="sub">Seasons start once the database update has run.</div>';
+  } else {
+    const rows = lbData[lbTab] || [];
+    const val = r => lbTab === 'champions' ? `${fmt(r.amount)} win${+r.amount === 1 ? '' : 's'}` : (lbTab === 'weekly' ? '+' : '') + fmt(r.amount);
+    body = `<div class="sub" style="margin:8px 0 10px">${tab[2]}</div>` + lbRows(rows, val, lbTab === 'weekly' ? 'No winning sessions in the last 7 days yet.' : lbTab === 'champions' ? 'No tournaments have finished yet.' : lbTab === 'friends' ? 'Add friends to compare.' : 'Nobody yet.');
+  }
   openModal(`<h2>Leaderboard</h2>
     <div class="lbtabs">${LB_TABS.map(t => `<button class="btn ghost${t[0] === lbTab ? ' on' : ''}" data-lb="${t[0]}">${t[1]}</button>`).join('')}</div>
-    <div class="sub" style="margin:8px 0 10px">${tab[2]}</div>
-    <div class="scrollbox"><table class="dtable lb">${rows.length ? rows.map((r, i) => `<tr class="${r.id === me ? 'me' : ''}" data-prof="${r.id}"><td class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td>${badgeHTML(r)}${esc(r.username)}</td><td class="num">${val(r)}</td></tr>`).join('')
-      : `<tr><td>${lbTab === 'weekly' ? 'No winning sessions in the last 7 days yet.' : lbTab === 'champions' ? 'No tournaments have finished yet.' : 'Nobody yet.'}</td></tr>`}</table></div>
+    ${body}
     <div class="sub" style="margin:10px 0 0">Tap a player to see their profile.</div>
     <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
   document.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => { lbTab = b.dataset.lb; drawLeaderboard(); });
@@ -5238,24 +5510,312 @@ async function claimDaily() {
     const r = await DB.rpc('claim_daily');
     toast(`+${fmt(r.amount)} chips. See you tomorrow.`, 4000);
   } catch (e) { toast(e.message, 5000); }
-  refreshProfile();
+  refreshProfile(); syncAchievements();
 }
 
 // ---------- listed tables ----------
 function stakesLabel(i) { const s = STAKES[i]; return s ? `${fmt(s.sb)} / ${fmt(s.bb)}` : ''; }
+// every hosted room gets a database row (listed or not) so friends can find it and the host can report achievements
+async function openRoomRow(T, listed) {
+  if (!T || T.dbTable || T.listId || !DB.signedIn()) return;
+  const game = T.kind === 'td' ? (T.cfg.game || 'holdem') : (T.game || T.settings.game);
+  try {
+    T.listId = await DB.rpc('create_table', { p_code: App.code, p_game: game, p_house: GAMES[game].kind !== 'poker', p_min_bet: 0, p_loan: false, p_account: false, p_listed: !!listed, p_stakes: T.kind === 'td' ? 'Tournament' : stakesLabel(T.settings.stakes) });
+    saveNow();
+  } catch (e) {}
+}
 async function setListed(on) {
   const T = App.table; if (!T || App.mode !== 'host' || T.kind === 'td') return;
   T.settings.listed = !!on; T.changed();
   const humans = T.players.filter(p => !p.bot).length, game = T.game || T.settings.game;
   try {
     if (T.dbTable || T.listId) await DB.rpc('table_ping', { p_table: T.dbTable || T.listId, p_players: humans, p_game: game, p_listed: !!on });
-    else if (on) {
-      T.listId = await DB.rpc('create_table', { p_code: T.code, p_game: game, p_house: GAMES[game].kind !== 'poker', p_min_bet: STAKES[T.settings.stakes].bb, p_loan: false, p_account: false, p_listed: true, p_stakes: stakesLabel(T.settings.stakes) });
-      saveNow();
-    }
+    else await openRoomRow(T, on);
     if (on) toast('Your table now shows in the lobby.');
   } catch (e) { toast('Could not list the table: ' + e.message, 5000); }
 }
+// =====================================================================
+//  COSMETIC SHOP · every chip spent goes back to the Bank
+// =====================================================================
+const SHOP_TABS = [['featured', 'Featured'], ['back', 'Card Backs'], ['felt', 'Table Felts'], ['symbol', 'Symbols'], ['ring', 'Rings'], ['name', 'Name Styles'], ['title', 'Titles'], ['effect', 'Win Effects'], ['owned', 'Owned']];
+const SLOT_LABEL = { back: 'card back', felt: 'felt', ring: 'ring', name: 'name style', title: 'title', effect: 'win effect' };
+const Shop = { cat: null, tab: 'featured' };
+
+async function shopModal(tab) {
+  if (typeof tab === 'string') Shop.tab = tab;
+  busy('Opening the shop…');
+  try { Shop.cat = await DB.rpc('shop_catalog'); } catch (e) { closeModal(); return toast(e.message, 5000); }
+  drawShop();
+}
+function shopPreview(it, me) {
+  const look = { avatar: me.avatar, color: me.color, equipped: {} };
+  switch (it.category) {
+    case 'back': return `<div class="sprev"><div class="card back bk ${esc(it.id)}"></div><div class="card back bk ${esc(it.id)}"></div></div>`;
+    case 'felt': return `<div class="sprev"><div class="minifelt" data-felt="${esc(it.id)}"><div class="rail"></div><div class="felt"></div></div></div>`;
+    case 'symbol': return `<div class="sprev">${badgeHTML({ avatar: it.data.char, color: me.color }, null, true)}</div>`;
+    case 'ring': return `<div class="sprev">${badgeHTML(Object.assign(look, { equipped: { ring: it.id } }), null, true)}</div>`;
+    case 'name': return `<div class="sprev"><span class="sname">${nameStyle({ name: it.id }, me.username)}</span></div>`;
+    case 'title': return `<div class="sprev"><div><div class="sname">${esc(me.username)}</div><div class="ptitle big">${esc(it.name)}</div></div></div>`;
+    case 'effect': return `<div class="sprev fxbox" data-fxprev="${esc(it.id)}"><span class="fxhint">Tap to preview</span></div>`;
+  }
+  return '<div class="sprev"></div>';
+}
+function drawShop() {
+  const C = Shop.cat, me = DB.profile, eq = C.equipped || {};
+  let items = C.items;
+  if (Shop.tab === 'featured') items = items.filter(i => i.featured);
+  else if (Shop.tab === 'owned') items = items.filter(i => i.owned);
+  else items = items.filter(i => i.category === Shop.tab);
+  const isOn = it => it.category === 'symbol' ? me.avatar === it.data.char : eq[it.category] === it.id;
+  const card = it => {
+    let act;
+    if (it.owned) act = isOn(it) ? (it.category === 'symbol' ? '<button class="btn ghost" disabled>Using ✓</button>' : `<button class="btn ghost" data-unequip="${it.category}">Equipped ✓ · Remove</button>`) : `<button class="btn" data-equip="${it.id}">${it.category === 'symbol' ? 'Use' : 'Equip'}</button>`;
+    else if (it.exclusive) act = `<div class="earn">🔒 ${esc(it.description)}</div>`;
+    else act = `<button class="btn primary" data-buy="${it.id}"${me.balance < it.price_now ? ' disabled' : ''}>Buy · ${fmt(it.price_now)}</button>`;
+    const price = it.exclusive ? '<span class="xtag">Exclusive</span>' : it.featured && !it.owned ? `<s>${fmt(it.price)}</s> <b>${fmt(it.price_now)}</b>` : it.owned ? '<span class="xtag own">Owned</span>' : fmt(it.price);
+    const whale = !it.exclusive && it.price >= 500000 ? '<span class="xtag whale">Whale</span>' : '';
+    return `<div class="sitem${it.owned ? ' owned' : ''}">${shopPreview(it, me)}<div class="sinfo"><div class="snm">${esc(it.name)}${whale}</div><div class="sds">${it.exclusive ? '' : esc(it.description)}</div><div class="spr">${price}</div>${act}</div></div>`;
+  };
+  openModal(`<h2>The Shop</h2>
+    <div class="sub" style="margin:0 0 8px">Balance <b style="color:var(--gold-hi)">${fmt(me.balance)}</b> · Everything is permanent. Chips spent here go back to the Bank. Featured items are 20% off and change in ${timeLeft(C.featured_ends)}.</div>
+    <div class="lbtabs stabs">${SHOP_TABS.map(t => `<button class="btn ghost${t[0] === Shop.tab ? ' on' : ''}" data-stab="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="sgrid">${items.length ? items.map(card).join('') : `<div class="sub">${Shop.tab === 'owned' ? 'Nothing yet. Pick something out!' : 'Nothing here right now.'}</div>`}</div>
+    ${Shop.tab === 'felt' ? '<div class="sub" style="margin:10px 0 0">Your felt shows on tables you host, for everyone seated.</div>' : Shop.tab === 'back' ? '<div class="sub" style="margin:10px 0 0">Everyone sees your card back on your face-down cards.</div>' : Shop.tab === 'effect' ? '<div class="sub" style="margin:10px 0 0">Plays for everyone at the table when you win a pot of 20 big blinds or more.</div>' : ''}
+    <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
+  document.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { Shop.tab = b.dataset.stab; drawShop(); });
+  document.querySelectorAll('[data-fxprev]').forEach(b => b.onclick = () => playWinFx(b.dataset.fxprev, b));
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buyItem(C.items.find(i => i.id === b.dataset.buy)));
+  document.querySelectorAll('[data-equip]').forEach(b => b.onclick = () => equipItem(C.items.find(i => i.id === b.dataset.equip)));
+  document.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => equipItem(null, b.dataset.unequip));
+}
+async function buyItem(it) {
+  if (!it) return;
+  const back = () => drawShop();
+  confirmBox(`Buy ${it.name}?`, `${fmt(it.price_now)} chips go to the Bank. It's yours for good${it.category === 'symbol' ? '' : ' and gets equipped right away'}.`, `Buy · ${fmt(it.price_now)}`, async () => {
+    try {
+      await DB.rpc('buy_item', { p_item: it.id });
+      await DB.loadProfile();
+      Shop.cat = await DB.rpc('shop_catalog');
+      await equipItem(Shop.cat.items.find(i => i.id === it.id), null, true);
+      toast(`${it.name} is yours.`); syncAchievements();
+    } catch (e) { toast(e.message, 5000); back(); }
+  });
+  // the confirm box replaces the shop; Cancel brings it back
+  const c = document.querySelector('#modal [data-close]'); if (c) c.addEventListener('click', () => setTimeout(back, 0), { once: true });
+}
+async function equipItem(it, slot, quiet) {
+  try {
+    if (it && it.category === 'symbol') await DB.rpc('set_look', { p_avatar: it.data.char, p_color: DB.profile.color });
+    else await DB.rpc('equip_item', { p_slot: it ? it.category : slot, p_item: it ? it.id : null });
+    await DB.loadProfile(); setLook(DB.uid(), DB.profile); renderAcctBar();
+    Shop.cat = await DB.rpc('shop_catalog');
+    if (!quiet) toast(it ? `${it.name} ${it.category === 'symbol' ? 'is your symbol now' : 'equipped'}.` : `Your ${SLOT_LABEL[slot]} is back to the house default.`);
+    drawShop();
+    if (App.inTable && App.view) render();
+  } catch (e) { toast(e.message, 5000); }
+}
+
+// ---------- win effects ----------
+const fxSeen = new Set();
+function maybeWinFx(v) {
+  const h = v.hand; if (!h || h.kind !== 'poker' || !h.over) return;
+  const bb = h.bb || 20;
+  for (const id of h.ring || []) {
+    const s = h.seats[id]; if (!s || !(s.won >= bb * 20)) continue;
+    const key = `${App.code}|${v.tableNo || 0}|${h.no}|${id}`; if (fxSeen.has(key)) continue;
+    fxSeen.add(key);
+    const fx = isUid(id) && eqOf(id).effect; if (!fx) continue;
+    const seat = document.querySelector(`#tableWrap [data-pid="${CSS.escape(id)}"]`);
+    playWinFx(fx, $('#tableWrap'), seat);
+  }
+}
+function playWinFx(fx, box, seat) {
+  if (!box) return;
+  const layer = document.createElement('div'); layer.className = 'fxlayer ' + fx;
+  const br = box.getBoundingClientRect(), sr = seat ? seat.getBoundingClientRect() : null;
+  const cx = sr ? ((sr.left + sr.width / 2 - br.left) / br.width * 100) : 50, cy = sr ? ((sr.top + sr.height / 2 - br.top) / br.height * 100) : 50;
+  layer.style.setProperty('--cx', cx + '%'); layer.style.setProperty('--cy', cy + '%');
+  if (fx === 'fx_confetti') {
+    const cols = ['#d4af37', '#b3263a', '#2f63b8', '#1f8a5b', '#f6f0e2', '#7a4bb0'];
+    for (let i = 0; i < 70; i++) { const p = document.createElement('i'); p.style.cssText = `left:${cx}%;top:${cy}%;background:${cols[i % cols.length]};--dx:${(Math.random() - .5) * 140}vmin;--dy:${-20 - Math.random() * 40}vmin;--r:${Math.random() * 720}deg;animation-delay:${Math.random() * .15}s`; layer.appendChild(p); }
+  } else if (fx === 'fx_goldrain') {
+    for (let i = 0; i < 40; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;animation-delay:${Math.random() * 1.2}s;animation-duration:${1.4 + Math.random()}s`; layer.appendChild(p); }
+  }
+  box.appendChild(layer);
+  setTimeout(() => layer.remove(), 3400);
+}
+// =====================================================================
+//  FRIENDS · online list, requests, table invites
+// =====================================================================
+const Social = { data: null, incoming: 0, invites: [], shown: new Set() };
+
+function presenceStatus() {
+  if (!App.inTable) return { w: 'lobby' };
+  const v = App.view || {};
+  if (App.mode === 'solo') return { w: 'solo' };
+  const T = App.table;
+  if ((T && T.kind === 'td') || v.td) return { w: 'tournament', code: App.code, name: (v.td && v.td.name) || (T && T.cfg && T.cfg.name) || 'a tournament' };
+  const game = (v.hand && v.hand.type) || (v.settings && v.settings.game) || v.game;
+  return { w: 'table', code: App.code, game, account: !!(v.settings && v.settings.account), players: (v.players || []).filter(p => !p.bot).length };
+}
+function statusText(f) {
+  if (!f.online) return f.last_seen ? 'Last seen ' + ago(f.last_seen) : 'Offline';
+  const s = f.status || {};
+  if (s.w === 'table') return `Playing ${GAMES[s.game] ? GAMES[s.game].name : 'cards'}${s.players ? ` · ${s.players} at the table` : ''}`;
+  if (s.w === 'tournament') return `In ${s.name || 'a tournament'}`;
+  if (s.w === 'solo') return 'Playing solo';
+  return 'In the lobby';
+}
+function friendJoinBtn(f) {
+  const s = f.status || {};
+  if (!f.online || !s.code || App.code === s.code) return '';
+  return `<button class="btn${s.w === 'tournament' ? ' ghost' : ' primary'}" data-fjoin="${esc(s.code)}">${s.w === 'tournament' ? 'Watch' : 'Join'}</button>`;
+}
+async function refreshFriends(quiet) {
+  if (!DB.signedIn()) return;
+  try {
+    Social.data = await DB.rpc('friends_list');
+    for (const f of Social.data.friends) setLook(f.id, f);
+    const n = Social.data.incoming.length;
+    if (n !== Social.incoming) { Social.incoming = n; renderAcctBar(); }
+  } catch (e) { if (!quiet) toast(e.message, 5000); }
+}
+function friendsLobbyHTML() {
+  const D = Social.data; if (!D) return '';
+  const on = D.friends.filter(f => f.online);
+  const req = D.incoming.length ? `<div class="sub" style="margin:0 0 6px"><b style="color:var(--gold-hi)">${D.incoming.length} friend request${D.incoming.length > 1 ? 's' : ''}</b> · <a href="#" data-openfriends>Review</a></div>` : '';
+  if (!D.friends.length && !req) return `<h3>Friends</h3><div class="sub" style="margin:0 0 4px">Add friends to see when they're online and jump into their games. <a href="#" data-openfriends>Find friends</a></div><div style="height:14px"></div>`;
+  return `<h3>Friends · ${on.length} online</h3>${req}` + (on.length ? on.map(f => `<div class="trow"><div><div class="tn">${badgeHTML(f, f.id)}${nameStyle(f.equipped, f.username)}</div><div class="td"><span class="dot on"></span>${esc(statusText(f))}</div></div><div>${friendJoinBtn(f)}</div></div>`).join('')
+    : `<div class="sub" style="margin:0 0 4px">None of your ${D.friends.length} friend${D.friends.length > 1 ? 's are' : ' is'} online right now. <a href="#" data-openfriends>See all</a></div>`) + '<div style="height:14px"></div>';
+}
+async function friendsModal() {
+  busy('Loading friends…'); await refreshFriends(); drawFriends();
+}
+function drawFriends() {
+  const D = Social.data; if (!D) return closeModal();
+  const person = (f, acts, sub) => `<div class="frow"><div class="fl">${badgeHTML(f, f.id)}<div><div class="fn">${nameStyle(f.equipped, f.username)}</div>${sub ? `<div class="fs">${sub}</div>` : ''}</div></div><div class="fa">${acts}</div></div>`;
+  const friends = D.friends.map(f => person(f, `${friendJoinBtn(f)}${App.inTable && App.mode !== 'solo' && f.online ? `<button class="btn" data-finv="${f.id}">Invite</button>` : ''}<button class="btn ghost" data-fdel="${f.id}" title="Remove friend">✕</button>`, `<span class="dot${f.online ? ' on' : ''}"></span>${esc(statusText(f))}`)).join('');
+  openModal(`<h2>Friends</h2>
+    <div class="faddrow"><input id="fName" placeholder="Add a friend by username" maxlength="24" autocomplete="off"><button class="btn primary" id="fAdd">Send Request</button></div>
+    ${D.incoming.length ? `<div class="sect">Requests</div>${D.incoming.map(f => person(f, `<button class="btn primary" data-facc="${f.id}">Accept</button><button class="btn ghost" data-fdec="${f.id}">Decline</button>`, 'Wants to be friends')).join('')}` : ''}
+    <div class="sect">Your friends · ${D.friends.filter(f => f.online).length} of ${D.friends.length} online</div>
+    <div class="scrollbox flist">${friends || '<div class="sub" style="margin:0">No friends yet. Add someone by their username above, or tap anyone\'s symbol and choose Add Friend.</div>'}</div>
+    ${D.outgoing.length ? `<div class="sect">Sent</div>${D.outgoing.map(f => person(f, `<button class="btn ghost" data-fdel="${f.id}">Cancel</button>`, 'Waiting for them to accept')).join('')}` : ''}
+    ${D.blocked.length ? `<div class="sect">Blocked</div>${D.blocked.map(f => person(f, `<button class="btn ghost" data-funb="${f.id}">Unblock</button>`, '')).join('')}` : ''}
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="fOff"${D.appear_offline ? ' checked' : ''}> Appear offline (friends won't see when you're on or where you're playing)</label>
+    <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
+  const run = async (fn, msg) => { try { const r = await fn(); if (msg) toast(typeof msg === 'function' ? msg(r) : msg); await refreshFriends(); drawFriends(); syncAchievements(); } catch (e) { toast(e.message, 5000); } };
+  $('#fAdd').onclick = () => { const n = $('#fName').value.trim(); if (!n) return; run(() => DB.rpc('friend_request', { p_username: n }), r => r === 'accepted' ? `You and ${n} are now friends.` : `Friend request sent to ${n}.`); };
+  $('#fName').onkeydown = e => { if (e.key === 'Enter') $('#fAdd').click(); };
+  $('#fOff').onchange = () => run(() => DB.rpc('set_appear_offline', { p_on: $('#fOff').checked }), $('#fOff').checked ? 'You appear offline.' : 'You appear online again.');
+  document.querySelectorAll('[data-facc]').forEach(b => b.onclick = () => run(() => DB.rpc('friend_respond', { p_user: b.dataset.facc, p_accept: true }), 'Friend added.'));
+  document.querySelectorAll('[data-fdec]').forEach(b => b.onclick = () => run(() => DB.rpc('friend_respond', { p_user: b.dataset.fdec, p_accept: false })));
+  document.querySelectorAll('[data-fdel]').forEach(b => b.onclick = () => run(() => DB.rpc('friend_remove', { p_user: b.dataset.fdel })));
+  document.querySelectorAll('[data-funb]').forEach(b => b.onclick = () => run(() => DB.rpc('block_user', { p_user: b.dataset.funb, p_block: false })));
+  document.querySelectorAll('[data-finv]').forEach(b => b.onclick = () => sendInvite(b.dataset.finv, b));
+}
+// joining a friend's table (from the lobby, the friends list, or an invite)
+function joinFriendTable(code) {
+  closeModal();
+  if (!requireName()) return;
+  if (App.inTable) {
+    if (App.code === code) return;
+    leaveTable(() => startJoin(code));
+  } else startJoin(code);
+}
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-fjoin]'); if (j) { e.preventDefault(); joinFriendTable(j.dataset.fjoin); return; }
+  const o = e.target.closest('[data-openfriends]'); if (o) { e.preventDefault(); friendsModal(); }
+});
+
+// ---------- invites ----------
+function tableLabel() {
+  const v = App.view || {}, T = App.table;
+  if ((T && T.kind === 'td') || v.td) return (v.td && v.td.name) || 'a tournament';
+  const g = (v.hand && v.hand.type) || (v.settings && v.settings.game);
+  return GAMES[g] ? GAMES[g].name : 'a table';
+}
+async function sendInvite(uid, btn) {
+  if (btn) btn.disabled = true;
+  try { await DB.rpc('invite_friend', { p_user: uid, p_code: App.code, p_label: tableLabel() }); if (btn) btn.textContent = 'Invited ✓'; toast('Invite sent.'); }
+  catch (e) { toast(e.message, 5000); if (btn) btn.disabled = false; }
+}
+async function inviteFriendsModal() {
+  busy('Loading friends…'); await refreshFriends();
+  const D = Social.data; if (!D) return closeModal();
+  const on = D.friends.filter(f => f.online && (!f.status || f.status.code !== App.code));
+  openModal(`<h2>Invite Friends</h2><div class="sub">They get a pop-up with a Join button wherever they are on The Schatz. Room ${esc(App.code)}.</div>
+    <div class="scrollbox flist">${on.length ? on.map(f => `<div class="frow"><div class="fl">${badgeHTML(f)}<div><div class="fn">${nameStyle(f.equipped, f.username)}</div><div class="fs"><span class="dot on"></span>${esc(statusText(f))}</div></div></div><div class="fa"><button class="btn primary" data-finv="${f.id}">Invite</button></div></div>`).join('')
+      : `<div class="sub" style="margin:0">${D.friends.length ? 'None of your friends are online right now.' : 'You have no friends added yet. Add them from Friends in the lobby.'} You can still share the room code.</div>`}</div>
+    <div class="mfoot"><button class="btn ghost" id="ivCopy">Copy Invite Link</button><button class="btn primary" data-close>Done</button></div>`);
+  document.querySelectorAll('[data-finv]').forEach(b => b.onclick = () => sendInvite(b.dataset.finv, b));
+  $('#ivCopy').onclick = () => $('#roomCode').click();
+}
+let invitePoll = null;
+async function pollInvites() {
+  if (!DB.signedIn()) return;
+  try { Social.invites = await DB.rpc('my_invites'); } catch (e) { return; }
+  const fresh = Social.invites.filter(i => !Social.shown.has(i.id) && i.code !== App.code);
+  if (fresh.length) showInvite(fresh[0]);
+}
+function showInvite(i) {
+  Social.shown.add(i.id); chime && chime();
+  let el = $('#inviteCard');
+  if (!el) { el = document.createElement('div'); el.id = 'inviteCard'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="ivc">${badgeHTML(i)}<div><b>${esc(i.from)}</b> invited you to ${esc(i.label || 'a table')}<div class="ivs">Room ${esc(i.code)}</div></div></div><div class="iva"><button class="btn ghost" id="ivNo">Not now</button><button class="btn primary" id="ivYes">Join</button></div>`;
+  el.classList.add('on');
+  const close = () => { el.classList.remove('on'); DB.rpc('dismiss_invite', { p_id: i.id }).catch(() => {}); };
+  $('#ivNo').onclick = close;
+  $('#ivYes').onclick = () => { close(); joinFriendTable(i.code); };
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 45000);
+}
+function startSocialLoops() {
+  clearInterval(invitePoll);
+  invitePoll = setInterval(() => { if (DB.signedIn()) pollInvites(); }, 15000);
+}
+// =====================================================================
+//  ACHIEVEMENTS
+// =====================================================================
+const achSent = new Set();
+// the host's browser spots hands like a Royal Flush and reports them for that player
+function reportAchieve(pid, ach) {
+  if (App.mode !== 'host' || !isUid(pid) || !DB.signedIn()) return;
+  const key = pid + '|' + ach + '|' + App.code;
+  if (achSent.has(key) && !['monster_pot', 'bad_beat'].includes(ach)) return;
+  achSent.add(key);
+  DB.rpc('report_achievement', { p_user: pid, p_ach: ach, p_code: App.code }).then(() => { if (pid === DB.uid()) syncAchievements(); }).catch(() => {});
+}
+let achBusy = false;
+async function syncAchievements() {
+  if (!DB.signedIn() || achBusy) return;
+  achBusy = true;
+  try {
+    const list = await DB.rpc('sync_achievements');
+    for (const a of list) achQueue.push(a);
+    if (!achShowing) nextAchToast();
+  } catch (e) {} finally { achBusy = false; }
+}
+const achQueue = []; let achShowing = false;
+function nextAchToast() { const a = achQueue.shift(); achShowing = !!a; if (a) achToast(a); }
+function achToast(a) {
+  const el = document.createElement('div'); el.className = 'achtoast';
+  el.innerHTML = `<div class="ai">${esc(a.icon)}</div><div><div class="ak">Achievement unlocked</div><div class="an">${esc(a.name)}</div><div class="ad">${esc(a.description)}${a.rewards && a.rewards.length ? ' · <b>New items in your Shop &gt; Owned</b>' : ''}</div></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('on'));
+  try { chime(); } catch (e) {}
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); nextAchToast(); }, 600); }, 4200);
+}
+async function achievementsModal(uid, name) {
+  busy('Loading achievements…');
+  let list;
+  try { list = await DB.rpc('achievements_for', { p_user: uid }); } catch (e) { closeModal(); return toast(e.message, 5000); }
+  const got = list.filter(a => a.earned_at).length, self = uid === DB.uid();
+  const row = a => `<div class="arow${a.earned_at ? ' got' : ''}"><div class="ai">${esc(a.icon)}</div><div class="ab"><div class="an">${esc(a.name)}${a.reward_items && a.reward_items.length ? '<span class="xtag">Unlocks items</span>' : ''}</div><div class="ad">${esc(a.description)}</div></div><div class="ar">${a.earned_at ? `<b>✓</b><span>${new Date(a.earned_at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>` : '<span>Locked</span>'}<span>${a.pct}% have it</span></div></div>`;
+  openModal(`<h2>${self ? 'Your Achievements' : esc(name) + '’s Achievements'}</h2><div class="sub">${got} of ${list.length} unlocked. Hand achievements count at tables with 2 or more real players.</div>
+    <div class="scrollbox achlist">${list.map(row).join('')}</div>
+    <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
+}
+$('#btnInviteT').onclick = inviteFriendsModal;
 init();
 </script>
 </body>
