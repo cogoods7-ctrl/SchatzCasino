@@ -693,6 +693,46 @@ body.land .reqbar{bottom:12px;left:40%}
 #inviteCard .iva{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
 @media (max-width:560px){#inviteCard{left:10px;right:10px;max-width:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sitem{padding:8px;min-width:0}.sitem .btn{font-size:.6rem;padding:7px 4px;letter-spacing:.08em;white-space:normal}.sprev{height:64px}.minifelt,.fxbox{width:100%;max-width:110px;height:54px}.sds{font-size:.68rem}.faddrow .btn{padding:8px 10px;font-size:.62rem}}
 .faddrow input{min-width:0}.sitem .btn{width:100%}
+/* ---------- seasonal themes ---------- */
+.card.back.bk[class*="_frost_back"]{background:repeating-linear-gradient(60deg,rgba(255,255,255,.35) 0 1px,transparent 1px 8px),repeating-linear-gradient(-60deg,rgba(255,255,255,.35) 0 1px,transparent 1px 8px),linear-gradient(160deg,#bfe6ff,#4c8fc7 60%,#24507a)}
+.card.back.bk[class*="_frost_back"]:before{content:"❄";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--cw)*.5);text-shadow:0 0 8px #bfe6ff}
+.card.back.bk[class*="_neon_back"]{background:linear-gradient(160deg,#160022,#060010);box-shadow:inset 0 0 0 calc(var(--cw)*.05) #ff3ec8,inset 0 0 calc(var(--cw)*.25) rgba(60,240,255,.6)}
+.card.back.bk[class*="_neon_back"]:before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#3cf0ff;font-size:calc(var(--cw)*.55);text-shadow:0 0 6px #3cf0ff,0 0 14px #ff3ec8}
+.card.back.bk[class*="_gilded_back"]{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,236,170,.35) 0 2px,transparent 2px 7px),linear-gradient(160deg,#e6c66b,#9a7426)}
+.card.back.bk[class*="_jazz_back"]{background:repeating-linear-gradient(90deg,rgba(214,170,90,.3) 0 2px,transparent 2px 10px),linear-gradient(160deg,#1b2440,#0a0f1f)}
+.card.back.bk[class*="_jazz_back"]:before{content:"♪";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d6aa5a;font-size:calc(var(--cw)*.5)}
+.card.back.bk[class*="_ember_back"]{background:radial-gradient(circle at 50% 110%,#ffb347,#e2461f 45%,#4a0c05)}
+.card.back.bk[class*="_jade_back"]{background:repeating-conic-gradient(from 45deg,rgba(233,207,143,.35) 0 15deg,transparent 15deg 30deg),linear-gradient(160deg,#2f9c74,#0b4a35)}
+[data-felt$="_frost_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#8fc6e8 0%,#4f8fbf 45%,#2a5f8c 75%,#173a5c 100%)}
+[data-felt$="_frost_felt"] .rail{background:linear-gradient(180deg,#f2f8fc,#a9c4d8 55%,#6b8aa3);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 16px rgba(190,230,255,.5)}
+[data-felt$="_neon_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#2a0f3d 0%,#170826 60%,#0a0313 100%);box-shadow:0 0 0 2px #ff3ec8,0 0 18px rgba(255,62,200,.6),inset 0 0 30px rgba(60,240,255,.25)}
+[data-felt$="_gilded_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#7b1d2a 0%,#5a1220 55%,#330a12 100%);box-shadow:0 0 0 3px #e6c66b,0 0 0 5px #5a3e10}
+[data-felt$="_jazz_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#26365e 0%,#18244a 55%,#0c1430 100%)}
+[data-felt$="_ember_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#a8381c 0%,#7a2210 55%,#3e0e05 100%)}
+[data-felt$="_jade_felt"] .felt{background:radial-gradient(ellipse at 50% 42%,#2f9c74 0%,#1d7354 55%,#0e4532 100%);box-shadow:0 0 0 3px #d9b65e}
+.av.rg[class*="_frost_ring"]{box-shadow:0 0 0 2px #e8f7ff,0 0 10px 2px rgba(170,220,255,.9)}
+.av.rg[class*="_neon_ring"]{animation:neonr 1.6s ease-in-out infinite alternate}
+@keyframes neonr{0%{box-shadow:0 0 0 2px #ff3ec8,0 0 10px #ff3ec8}100%{box-shadow:0 0 0 2px #3cf0ff,0 0 12px #3cf0ff}}
+.av.rg[class*="_gilded_ring"]{box-shadow:0 0 0 2px #f6e3a5,0 0 0 4px #9a7426,0 0 0 5px #f6e3a5}
+.av.rg[class*="_jazz_ring"]{box-shadow:0 0 0 2px #d6aa5a,0 0 0 4px #1b2440}
+.av.rg[class*="_ember_ring"]{animation:flame 1s ease-in-out infinite alternate}
+.av.rg[class*="_jade_ring"]{box-shadow:0 0 0 2px #2f9c74,0 0 0 4px #d9b65e}
+.xtag.season{color:#bfe6ff;border-color:#4c8fc7}
+.sitem .btn.gift{margin-top:4px;font-size:.62rem}
+/* ---------- challenges ---------- */
+.chrow{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(201,164,92,.12)}
+.chrow .chb{flex:1;min-width:0;text-align:left}.chrow .chn{color:var(--gold-hi)}.chrow .chd{font-size:.75rem;color:var(--muted)}
+.chbar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}.chbar i{display:block;height:100%;background:linear-gradient(90deg,#9a7426,#e9cf8f)}
+.chrow.ready .chbar i{background:linear-gradient(90deg,#2f8a55,#9fd8a8)}.chrow.claimed{opacity:.55}
+.chr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.chrw{font-size:.75rem;color:var(--cream);text-align:right}.chrw span{color:var(--gold)}
+.chprog{font-size:.75rem;color:var(--muted)}.chdone{font-size:.75rem;color:#9fd8a8}
+#popCard{position:fixed;right:16px;bottom:16px;z-index:260;background:linear-gradient(180deg,#221a0d,#120d06);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.7);transform:translateY(170%);transition:transform .4s ease;max-width:360px}
+#popCard.on{transform:none}
+#popCard .ivc{display:flex;gap:10px;align-items:center;color:var(--cream);font-size:.9rem}#popCard .ivs{font-size:.72rem;color:var(--muted)}
+#popCard .pci{font-size:26px}#popCard .iva{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+@media (max-width:560px){#popCard{left:10px;right:10px;max-width:none}.chrow{flex-wrap:wrap}.chr{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
+#tourneyList a,.sub a,#modal .sub a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:2px}
 .dsec{margin-bottom:18px}
 .dsec .panel{padding:16px 18px}
 .dsec h3{font-family:var(--serif);font-weight:400;color:var(--gold-hi);margin:0 0 10px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1678,13 +1718,22 @@ class Table {
   }
   // hand-based achievements, reported by the host; only real players, and only with 2+ real players seated
   checkAchievements(h) {
-    const cb = this.onAchieve || (this.td && this.td.onAchieve); if (!cb) return;
+    const cb = this.onAchieve || (this.td && this.td.onAchieve), pr = this.onProgress || (this.td && this.td.onProgress);
+    if (!cb && !pr) return;
     if (this.players.filter(p => !p.bot && p.seat != null).length < 2) return;
-    const give = (id, a) => { const p = this.player(id); if (p && !p.bot) cb(id, a); };
+    const give = (id, a) => { const p = this.player(id); if (p && !p.bot && cb) cb(id, a); };
+    const count = (id, k) => { const p = this.player(id); if (p && !p.bot && pr) pr(id, k); };
     if (h.kind === 'poker') {
       const bb = h.bb || this.stakes().bb, showdown = (h.results || []).some(r => r.hand);
       for (const id of h.ring) {
         const s = h.seats[id], p = this.player(id); if (!s || !p) continue;
+        count(id, 'hands');
+        if (s.won > 0) {
+          count(id, 'wins');
+          if (showdown && s.shown) count(id, 'showdown_wins');
+          if (s.cat != null && s.cat >= 6) count(id, 'big_hand');
+        }
+        if (s.shown && s.cat != null && s.cat >= 7) count(id, 'quads_plus');
         if (s.shown && s.cat != null) {
           if (s.cat === 9) give(id, 'royal_flush'); else if (s.cat === 8) give(id, 'straight_flush'); else if (s.cat === 7) give(id, 'quads');
           if (showdown && s.cat >= 6 && !(s.won > 0)) give(id, 'bad_beat');
@@ -1694,9 +1743,17 @@ class Table {
       }
       return;
     }
-    if (h.kind === 'blackjack') for (const id of h.order) {
+    if (h.kind !== 'blackjack') {
+      for (const id of Object.keys(h.seats || {})) {
+        const s = h.seats[id]; if (!s || !(s.wager > 0)) continue;
+        count(id, 'hands'); if (s.ret - s.wager > 0) count(id, 'house_wins');
+      }
+      return;
+    }
+    for (const id of h.order) {
       const s = h.seats[id], p = this.player(id); if (!s || !p || !(s.wager > 0)) continue;
       const net = s.ret - s.wager;
+      count(id, 'hands'); if (net > 0) { count(id, 'bj_wins'); count(id, 'house_wins'); }
       if (net > 0) p.bjStreak = (p.bjStreak || 0) + 1; else if (net < 0) p.bjStreak = 0;
       if (p.bjStreak >= 5) { give(id, 'bj_streak'); p.bjStreak = 0; }
     }
@@ -3186,7 +3243,7 @@ window.addEventListener('pagehide', saveNow);
 
 // ---- hosting ----------------------------------------------------------
 function attachTable(t) {
-  App.table = t; t.onAchieve = reportAchieve;
+  App.table = t; t.onAchieve = reportAchieve; t.onProgress = reportProgress;
   clearInterval(App.loop);
   App.loop = setInterval(() => { try { t.tick(); } catch (e) { console.error(e); } }, 200);
   clearInterval(App.pingLoop);
@@ -3426,6 +3483,7 @@ function cleanup() {
 }
 function leaveTable(then) {
   if (typeof then !== 'function') then = null;
+  if (App.mode === 'host') flushProgress();
   const T = App.table, tdLive = T && T.kind === 'td' && T.status !== 'done';
   const go = async () => {
     App.leaving = true;
@@ -4679,7 +4737,7 @@ function afterSignIn(boot) {
   App.me.id = DB.uid(); App.me.name = DB.profile.username;
   $('#authScreen').classList.add('hidden');
   if (!App.inTable) $('#lobby').classList.remove('hidden');
-  setLook(DB.uid(), DB.profile); renderAcctBar(); refreshLobby(); processCashQ(); heartbeat(); startSocialLoops(); refreshProfile();
+  setLook(DB.uid(), DB.profile); renderAcctBar(); refreshLobby(); processCashQ(); heartbeat(); startSocialLoops(); refreshProfile(); loadRelay(); refreshChallenges(true); eventsLoop();
   const m = savedMeta();
   if (boot && m && m.hostId === App.me.id && Date.now() - m.savedAt < 5 * 60e3) resumeTable();
   else renderResume();
@@ -4693,13 +4751,13 @@ function renderAcctBar() {
   const d = DB.daily, bonus = d && d.amount > 0 ? (d.claimed ? `<button class="btn ghost" disabled title="Come back tomorrow">Bonus claimed ✓</button>` : `<button class="btn primary" id="btnDaily">Claim Daily ${fmt(d.amount)}</button>`) : '';
   $('#acctBar').innerHTML = `<div><div class="who">${badgeHTML(p, p.id)}<span data-prof="${p.id}" style="cursor:pointer">${nameStyle(p.equipped, p.username)}</span>${p.is_owner ? ' <span class="tag" style="font-size:.55rem;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--gold-lo);color:var(--gold);border-radius:2px;vertical-align:3px">OWNER</span>' : ''}</div>
     <div class="bal">Balance<b>${fmt(p.balance)}</b>${p.debt > 0 ? `<span class="dbt">Owes the Loan Shark ${fmt(p.debt)}</span>` : ''}</div></div>
-    <div class="acts">${bonus}<button class="btn" id="btnShop">Shop</button><button class="btn" id="btnFriends">Friends${Social.incoming ? ` <b class="cnt">${Social.incoming}</b>` : ''}</button><button class="btn" id="btnBoard">Leaderboard</button><button class="btn ghost" id="btnWallet">History</button>${p.is_owner ? '<button class="btn" id="btnDash">Owner Dashboard</button>' : ''}<button class="btn ghost" id="btnSignOut">Sign Out</button></div>`;
-  $('#btnWallet').onclick = walletModal; $('#btnBoard').onclick = leaderboardModal; $('#btnShop').onclick = () => shopModal(); $('#btnFriends').onclick = friendsModal;
+    <div class="acts">${bonus}<button class="btn" id="btnChal">Challenges${Ch.claimable ? ` <b class="cnt">${Ch.claimable}</b>` : ''}</button><button class="btn" id="btnShop">Shop</button><button class="btn" id="btnFriends">Friends${Social.incoming ? ` <b class="cnt">${Social.incoming}</b>` : ''}</button><button class="btn" id="btnBoard">Leaderboard</button><button class="btn ghost" id="btnWallet">History</button>${p.is_owner ? '<button class="btn" id="btnDash">Owner Dashboard</button>' : ''}<button class="btn ghost" id="btnSignOut">Sign Out</button></div>`;
+  $('#btnWallet').onclick = walletModal; $('#btnBoard').onclick = leaderboardModal; $('#btnShop').onclick = () => shopModal(); $('#btnChal').onclick = challengesModal; $('#btnFriends').onclick = friendsModal;
   if ($('#btnDaily')) $('#btnDaily').onclick = claimDaily;
   $('#btnSignOut').onclick = async () => { await DB.signOut(); onSignedOut('Signed out.'); };
   if ($('#btnDash')) $('#btnDash').onclick = openDashboard;
 }
-const TX_LABEL = { signup: 'Welcome bonus', buyin: 'Table buy-in', cashout: 'Table cash-out', loan: 'Loan Shark loan', refund: 'Refund', gift: 'Gift from the owner', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tournament buy-in', tournament_prize: 'Tournament prize', tournament_refund: 'Tournament refund', forgive: 'Loan forgiven', daily_bonus: 'Daily bonus', shop: 'Shop purchase', season_prize: 'Season prize' };
+const TX_LABEL = { signup: 'Welcome bonus', buyin: 'Table buy-in', cashout: 'Table cash-out', loan: 'Loan Shark loan', refund: 'Refund', gift: 'Gift from the owner', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tournament buy-in', tournament_prize: 'Tournament prize', tournament_refund: 'Tournament refund', forgive: 'Loan forgiven', daily_bonus: 'Daily bonus', shop: 'Shop purchase', season_prize: 'Season prize', challenge: 'Challenge reward' };
 async function walletModal() {
   busy('Loading your history…');
   try {
@@ -4733,7 +4791,7 @@ async function refreshLobby() {
   try {
     const me = DB.uid();
     const [rows, listed, stuck] = await Promise.all([
-      DB.select('tournaments', 'select=*,tournament_entries(user_id),tournament_invites(user_id)&status=in.(registering,open,running)&order=created_at.desc&limit=40'),
+      DB.select('tournaments', 'select=*,tournament_entries(user_id),tournament_invites(user_id)&status=in.(registering,ready,open,running)&order=created_at.desc&limit=40'),
       DB.select('casino_tables', 'select=id,code,game,players,stakes,account,host_id,last_active,profiles!host_id(username,avatar,color,equipped)&listed=eq.true&status=eq.open&order=last_active.desc&limit=30').catch(() => []),
       seatsHTML(me),
     ]);
@@ -4751,7 +4809,7 @@ async function refreshLobby() {
     }).join('') : '<div class="sub" style="margin:0 0 4px">No listed tables right now. When you host, choose <b>Listed</b> so friends can find you here.</div>') + '<div style="height:14px"></div>';
     const tours = '<h3>Tournaments</h3>' + (mine.length ? mine.map(t => {
       const entered = t.tournament_entries.some(e => e.user_id === me), n = t.tournament_entries.length;
-      const running = t.status === 'running', open = t.status === 'open' && t.room_code;
+      const running = t.status === 'running', open = t.status === 'open' && t.room_code, ready = t.status === 'ready';
       const gone = (running || t.status === 'open') ? Date.now() - new Date(t.last_active || t.created_at).getTime() : 0;
       const paused = gone > 180000, refundable = entered && gone > 24 * 3600e3;
       const when = t.starts_at ? new Date(t.starts_at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -4761,10 +4819,11 @@ async function refreshLobby() {
       if (entered && !running) btn += ` <button class="btn ghost" data-tu="${t.id}">Unregister</button>`;
       if (!entered && running && t.room_code) btn = `<button class="btn ghost" data-tj="${esc(t.room_code)}">Watch</button>`;
       if (refundable) btn = `<button class="btn primary" data-trefund="${t.id}">Get My Buy-in Back</button>`;
+      if (ready) btn = entered ? '<button class="btn ghost" disabled>Starting…</button>' : '';
       const pausedNote = !paused ? '' : refundable ? ' · <b style="color:#f0b8c1">The host has been gone over 24 hours. Every entrant can take their buy-in back.</b>'
         : ` · <b style="color:#f0b8c1">Paused: waiting for the host (${ago(t.last_active)}). Blinds are frozen. If they're gone 24 hours, entrants get their buy-ins back.</b>`;
-      return `<div class="trow"><div><div class="tn">${esc(t.name)}${t.site_wide ? '<span class="tag">Site-wide</span>' : ''}${paused ? '<span class="tag">Paused</span>' : running ? '<span class="tag live">Live</span>' : open ? '<span class="tag live">Seating now</span>' : ''}${t.invite_only ? '<span class="tag">Invite only</span>' : ''}</div>
-        <div class="td">${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)} · ${t.buy_in ? 'Buy-in ' + fmt(t.buy_in) : 'Free entry'} · Prize pool ${fmt(t.pool)} · ${n}/${t.max_players} entered${when ? ' · ' + when : ''}${entered ? ' · <b style="color:var(--gold-hi)">You are registered</b>' : ''}${pausedNote}</div></div><div>${btn}</div></div>`;
+      return `<div class="trow"><div><div class="tn">${esc(t.name)}${t.site_wide ? '<span class="tag">Site-wide</span>' : ''}${paused ? '<span class="tag">Paused</span>' : running ? '<span class="tag live">Live</span>' : open ? '<span class="tag live">Seating now</span>' : ready ? '<span class="tag live">Starting</span>' : ''}${t.kind === 'sitgo' ? '<span class="tag">Sit &amp; Go</span>' : t.kind === 'scheduled' ? '<span class="tag">Weekly</span>' : ''}${t.invite_only ? '<span class="tag">Invite only</span>' : ''}</div>
+        <div class="td">${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)} · ${t.buy_in ? 'Buy-in ' + fmt(t.buy_in) : 'Free entry'} · Prize pool ${fmt(t.pool)} · ${n}/${t.max_players} entered${when ? ' · ' + when : ''}${entered ? ' · <b style="color:var(--gold-hi)">You are registered</b>' : ''}${pausedNote}${eventLabel(t) && t.status === 'registering' ? '<br>' + esc(eventLabel(t)) : ''}${ready ? '<br>Starting now. One of the entrants\' browsers is opening the room. Stay in the lobby and you\'ll get a pop-up to take your seat.' : ''}</div></div><div>${btn}</div></div>`;
     }).join('') : '<div class="sub" style="margin:0">No tournaments right now. Host one, or wait for an invite.</div>');
     box.innerHTML = friendsLobbyHTML() + stuck + tables + tours;
   } catch (e) { box.innerHTML = `<h3>Tournaments</h3><div class="sub" style="margin:0">${esc(e.message)}</div>`; }
@@ -4805,7 +4864,7 @@ document.addEventListener('click', async e => {
   const id = t.dataset.tr || t.dataset.tu, row = (App.lobbyTourneys || []).find(x => x.id === id);
   if (t.dataset.tr) {
     confirmBox('Register for ' + (row ? row.name : 'this tournament') + '?', row && row.buy_in ? `The ${fmt(row.buy_in)} buy-in comes out of your balance and goes into the prize pool. You can unregister for a refund until it starts.` : 'Free entry.', 'Register', async () => {
-      try { await DB.rpc('register_tournament', { p_tid: id }); toast('You are registered.'); refreshProfile(); refreshLobby(); } catch (err) { toast(err.message, 5000); }
+      try { await DB.rpc('register_tournament', { p_tid: id }); toast(row && row.kind === 'sitgo' ? 'You are registered. It starts as soon as it fills up.' : 'You are registered.'); await DB.rpc('tournament_tick').catch(() => {}); refreshProfile(); refreshLobby(); } catch (err) { toast(err.message, 5000); }
     });
   } else {
     try { await DB.rpc('unregister_tournament', { p_tid: id }); toast('Unregistered. Your buy-in was refunded.'); refreshProfile(); refreshLobby(); } catch (err) { toast(err.message, 5000); }
@@ -5077,6 +5136,7 @@ function renderTdLobby(v) {
     <div class="tdgrid"><div><h4>Players</h4><div class="tdlist">${ents}</div></div>
     <div><h4>Structure</h4><div class="tdlist"><div>${esc(GAMES[T.game].label)}</div><div>${fmt(T.stack)} starting chips</div><div>Blinds start at ${fmt(T.sb)}/${fmt(T.bb)} and go up every ${T.levelMins} minutes</div><div>${T.buyIn ? 'Buy-in ' + fmt(T.buyIn) + ' from balances' : 'Free entry — play chips only'}</div><div>Up to 7 players per table. Tables break and balance as players bust.</div></div>
     <h4 style="margin-top:14px">Prizes</h4><div class="tdlist">${prizes}</div></div></div>
+    ${isHost && App.table && App.table.cfg && App.table.cfg.auto ? `<div class="sub" style="margin:8px 0 0;color:var(--gold-hi)">${autoCountdown(App.table)}</div>` : ''}
     <div class="mfoot">${isHost ? `${!T.account ? '<button class="btn" data-cmd="addBot">+ Add Bot</button><button class="btn" data-cmd="fillBots">Fill With Bots</button><button class="btn ghost" data-cmd="removeBot">− Bot</button>' : ''}<button class="btn primary" id="tdStart"${T.count < 2 && !T.account ? ' disabled' : ''}>Start Tournament</button>` : '<div class="sub" style="margin:0">Waiting for the host to start the tournament…</div>'}</div></div>`;
   if (el.dataset.sig !== html) { el.innerHTML = html; el.dataset.sig = html; if ($('#tdStart')) $('#tdStart').onclick = tdStartClick; }
   $('#tbGame').textContent = `${T.name} · Registration`;
@@ -5151,7 +5211,8 @@ async function loadDashboard() {
       DB.select('tournaments', 'select=*,tournament_entries(user_id,paid,place,prize),tournament_invites(user_id)&order=created_at.desc&limit=30'),
     ]);
     const season = await DB.rpc('season_info').catch(() => null);
-    Dash.data = { stats, players, txs, tables, seats, tourneys, season };
+    const events = await DB.select('tournament_events', 'select=*&order=created_at').catch(() => []);
+    Dash.data = { stats, players, txs, tables, seats, tourneys, season, events };
     renderDashboard();
   } catch (e) { $('#dash').innerHTML = `<div class="panel"><h3 style="margin:0 0 8px;font-family:var(--serif);color:var(--gold-hi);font-weight:400">Could not load the dashboard</h3><div class="sub">${esc(e.message)}</div></div>`; }
 }
@@ -5166,7 +5227,7 @@ function renderDashboard() {
   const players_ = `<div class="dsec"><div class="panel"><h3>Players <span><button class="btn" id="dMint">Add Chips to the Bank</button> <button class="btn" id="dGiveAll">Gift Everyone</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>Player</th><th class="num">Balance</th><th class="num">Owes</th><th class="num"></th></tr>${players.map(prow).join('')}</table></div></div></div>`;
   const tsum = id => seats.filter(x => x.table_id === id).reduce((a, x) => a + Number(x.bought_in), 0);
   const tbl = `<div class="dsec"><div class="panel"><h3>Open Tables</h3>${tables.length ? `<table class="dtable"><tr><th>Table</th><th>Host</th><th class="num">Bought in</th><th>Active</th><th class="num"></th></tr>${tables.map(t => `<tr><td>${esc(t.code)} · ${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)}</td><td>${esc(t.profiles ? t.profiles.username : '')}</td><td class="num">${fmt(tsum(t.id))}</td><td>${ago(t.last_active)}</td><td class="num"><button class="btn ghost" data-drefund="${t.id}">Refund &amp; Close</button></td></tr>`).join('')}</table>` : '<div class="sub" style="margin:0">No account-chip tables are open.</div>'}<div class="sub" style="margin:10px 0 0">Use Refund &amp; Close only for a table whose host disappeared: it returns everyone's buy-in.</div></div></div>`;
-  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', shop: 'Shop', season_prize: 'Season prize', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
+  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', challenge: 'Challenge', shop: 'Shop', season_prize: 'Season prize', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
   const list = Dash.txFilter === 'flagged' ? txs.filter(t => t.flagged) : txs;
   const tx = `<div class="dsec"><div class="panel"><h3>Transactions <span><button class="btn ghost${Dash.txFilter === 'all' ? ' on' : ''}" data-dtx="all">All</button><button class="btn ghost${Dash.txFilter === 'flagged' ? ' on' : ''}" data-dtx="flagged">Flagged</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>When</th><th>Player</th><th>What</th><th class="num">Player</th><th class="num">Bank</th></tr>${list.map(t => `<tr class="${t.flagged ? 'flag' : ''}"><td>${ago(t.created_at)}</td><td>${esc(t.profiles ? t.profiles.username : '—')}</td><td>${esc(kinds[t.kind] || t.kind)}<div style="font-size:.68rem;color:var(--muted)">${esc(t.note || '')}</div>${t.flagged ? `<button class="btn ghost" data-dclear="${t.id}">Mark reviewed</button>` : ''}</td><td class="num">${t.amount ? (t.amount > 0 ? '+' : '−') + fmt(Math.abs(t.amount)) : ''}</td><td class="num">${t.bank_delta ? (t.bank_delta > 0 ? '+' : '−') + fmt(Math.abs(t.bank_delta)) : ''}</td></tr>`).join('') || '<tr><td colspan="5">Nothing here.</td></tr>'}</table></div><div class="sub" style="margin:10px 0 0">Flagged: unusually large cash-outs. A flag isn't proof of cheating, just worth a look.</div></div></div>`;
   const st = { registering: 'Registration open', open: 'Room open — seating', running: 'Running', done: 'Finished', cancelled: 'Cancelled' };
@@ -5183,7 +5244,13 @@ function renderDashboard() {
     ${se ? `<div class="sub" style="margin:0 0 8px">Ends ${new Date(se.ends_at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} (in ${timeLeft(se.ends_at)}) · Prizes ${(se.prizes || []).map(fmt).join(' / ') || 'none'} · Seasons last ${s.season_days || 14} days</div>
     <table class="dtable">${(S.standings || []).slice(0, 5).map(r => `<tr><td>${r.rk}</td><td>${esc(r.username)}</td><td class="num">${(+r.points > 0 ? '+' : '') + fmt(+r.points)}</td></tr>`).join('') || '<tr><td>No points yet this season.</td></tr>'}</table>` : '<div class="sub" style="margin:0">No season yet.</div>'}</div></div>`;
   const shop = `<div class="dsec"><div class="panel"><h3>Shop <span><button class="btn" id="dShop">Manage Items &amp; Prices</button></span></h3><div class="sub" style="margin:0">${fmt(s.shop_spent || 0)} chips have come back to the Bank through the shop. Use <b>Give Item</b> on a player to hand out any item, including exclusives.</div></div></div>`;
-  $('#dash').innerHTML = tiles + `<div class="dgrid"><div>${players_}${season}${tour}</div><div>${tbl}${shop}${tx}</div></div>`;
+  const evs = Dash.data.events || [];
+  const events = `<div class="dsec"><div class="panel"><h3>Recurring Events <span><button class="btn primary" id="dNewEv">New Event</button></span></h3>
+    <div class="sub" style="margin:0 0 8px">Weekly tournaments and sit &amp; gos run themselves: registration always stays open, and when one starts, an online entrant's browser deals it. You don't need to be online.</div>
+    ${evs.length ? `<table class="dtable">${evs.map(e => `<tr><td>${esc(e.name)}<div style="font-size:.68rem;color:var(--muted)">${e.kind === 'sitgo' ? `Sit &amp; Go · ${e.max_players} players` : `Every ${DAYS[e.weekday]} at ${fmtTime(e.time_et)} ET · needs ${e.min_players}`} · ${GAMES[e.game] ? GAMES[e.game].name : e.game} · ${e.buy_in ? 'Buy-in ' + fmt(e.buy_in) : 'Free'}${+e.guarantee ? ' · ' + fmt(e.guarantee) + ' guaranteed' : ''}${e.active ? '' : ' · <b>Off</b>'}</div></td><td class="num"><button class="btn" data-evedit="${e.id}">Edit</button></td></tr>`).join('')}</table>` : '<div class="sub" style="margin:0">No recurring events yet.</div>'}</div></div>`;
+  const tools = `<div class="dsec"><div class="panel"><h3>More Settings</h3><div class="botrow"><button class="btn" id="dChal">Challenge Rewards</button><button class="btn" id="dRelay">Connection Relay</button></div></div></div>`;
+  $('#dash').innerHTML = tiles + `<div class="dgrid"><div>${players_}${season}${events}${tour}</div><div>${tbl}${shop}${tools}${tx}</div></div>`;
+  $('#dNewEv').onclick = () => eventModal(null); $('#dChal').onclick = challengeAdminModal; $('#dRelay').onclick = relayModal;
   $('#dSeasonCfg').onclick = seasonCfgModal; $('#dShop').onclick = shopAdminModal;
   $('#dSeasonEnd').onclick = () => confirmBox('End the season now?', 'Points are final, the top 3 are paid from the Bank and get their trophies, and the next season starts right away.', 'End Season', async () => {
     try { await DB.rpc('admin_end_season'); toast('Season ended and paid out.'); loadDashboard(); } catch (e) { toast(e.message, 5000); }
@@ -5343,6 +5410,79 @@ async function giveItemModal(uid) {
   };
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ditem]'); if (b) giveItemModal(b.dataset.ditem); });
+
+function fmtTime(t) { const [h, m] = String(t).split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-evedit]'); if (b) eventModal((Dash.data.events || []).find(x => x.id === b.dataset.evedit)); });
+function eventModal(ev) {
+  const e = ev || { name: 'Friday Night Hold\'em', game: 'holdem', kind: 'weekly', weekday: 5, time_et: '21:00', buy_in: 1000, guarantee: 0, stack: 5000, level_mins: 8, start_stakes: 2, max_players: 21, min_players: 3, active: true };
+  const games = Object.keys(GAMES).filter(g => GAMES[g].kind === 'poker');
+  openModal(`<h2>${ev ? 'Edit Event' : 'New Recurring Event'}</h2>
+    <label class="field"><span>Name</span><input id="evName" maxlength="40" value="${esc(e.name)}"></label>
+    <div class="row2"><label class="field"><span>Type</span><select id="evKind">${optionList([['weekly', 'Weekly at a set time'], ['sitgo', 'Sit & Go (starts when full)']], e.kind)}</select></label>
+      <label class="field"><span>Game</span><select id="evGame">${optionList(games.map(g => [g, GAMES[g].name]), e.game)}</select></label></div>
+    <div class="row2" id="evWhen"><label class="field"><span>Day</span><select id="evDay">${optionList(DAYS.map((d, i) => [i, d]), e.weekday)}</select></label>
+      <label class="field"><span>Time (Eastern)</span><input id="evTime" type="time" value="${esc(e.time_et)}"></label></div>
+    <div class="row2"><label class="field"><span>Buy-in</span><input id="evBuy" type="number" min="0" step="100" value="${e.buy_in}"></label>
+      <label class="field"><span>Guarantee from the Bank</span><input id="evGuar" type="number" min="0" step="500" value="${e.guarantee}"></label></div>
+    <div class="row2"><label class="field"><span id="evMaxL">Max players</span><input id="evMax" type="number" min="2" max="70" value="${e.max_players}"></label>
+      <label class="field" id="evMinF"><span>Fewest players to run</span><input id="evMin" type="number" min="2" max="70" value="${e.min_players}"></label></div>
+    <div class="row2"><label class="field"><span>Starting stack</span><input id="evStack" type="number" min="500" step="500" value="${e.stack}"></label>
+      <label class="field"><span>Minutes per blind level</span><input id="evLvl" type="number" min="2" max="30" value="${e.level_mins}"></label></div>
+    <label class="chk"><input type="checkbox" id="evOn"${e.active ? ' checked' : ''}> Active</label>
+    <div class="sub" style="margin:8px 0 0">The guarantee is set aside from the Bank each time a new one opens. A weekly event that doesn't reach its minimum is cancelled and everyone is refunded. Turning an event off refunds anyone registered.</div>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="evSave">Save</button></div>`);
+  const sync = () => { const sg = $('#evKind').value === 'sitgo'; $('#evWhen').style.display = sg ? 'none' : ''; $('#evMinF').style.display = sg ? 'none' : ''; $('#evMaxL').textContent = sg ? 'Players (starts when this many register)' : 'Max players'; };
+  $('#evKind').onchange = sync; sync();
+  $('#evSave').onclick = async () => {
+    const sg = $('#evKind').value === 'sitgo', mx = Math.floor(+$('#evMax').value) || 6;
+    try {
+      await DB.rpc('admin_save_event', { p_id: ev ? ev.id : null, p_name: $('#evName').value.trim() || 'Tournament', p_game: $('#evGame').value, p_kind: $('#evKind').value,
+        p_weekday: +$('#evDay').value, p_time: $('#evTime').value || '21:00', p_buy_in: Math.max(0, Math.floor(+$('#evBuy').value) || 0), p_guarantee: Math.max(0, Math.floor(+$('#evGuar').value) || 0),
+        p_stack: Math.max(500, Math.floor(+$('#evStack').value) || 5000), p_level_mins: Math.floor(+$('#evLvl').value) || 8, p_start_stakes: 2, p_max: mx,
+        p_min: sg ? mx : Math.floor(+$('#evMin').value) || 2, p_prizes: [], p_active: $('#evOn').checked });
+      closeModal(); toast('Event saved.'); loadDashboard();
+    } catch (err) { toast(err.message, 5000); }
+  };
+}
+async function challengeAdminModal() {
+  busy('Loading challenges…');
+  let list; try { list = await DB.select('challenges', 'select=*&order=sort'); } catch (e) { closeModal(); return toast(e.message, 5000); }
+  openModal(`<h2>Challenge Rewards</h2><div class="sub">Each day 3 daily challenges are picked at random from the active ones, and each week 3 weekly ones. Chips come from the Bank; points count toward the season.</div>
+    <div class="scrollbox" style="max-height:56vh"><table class="dtable">${list.map(c => `<tr><td>${esc(c.name)}<div style="font-size:.68rem;color:var(--muted)">${c.period === 'daily' ? 'Daily' : 'Weekly'} · ${esc(c.description)}</div></td>
+      <td class="num"><input type="number" min="0" step="50" value="${c.chips}" data-cc="${c.id}" style="width:90px" title="Chips"></td><td class="num"><input type="number" min="0" step="10" value="${c.points}" data-cp="${c.id}" style="width:70px" title="Season points"></td>
+      <td><label class="chk" style="margin:0"><input type="checkbox" data-ca="${c.id}"${c.active ? ' checked' : ''}> On</label></td></tr>`).join('')}</table></div>
+    <div class="sub" style="margin:6px 0 0">Columns: chips, season points.</div>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="chSave">Save Changes</button></div>`);
+  $('#chSave').onclick = async () => {
+    let n = 0;
+    try {
+      for (const c of list) {
+        const chips = Math.max(0, Math.floor(+document.querySelector(`[data-cc="${c.id}"]`).value) || 0), pts = Math.max(0, Math.floor(+document.querySelector(`[data-cp="${c.id}"]`).value) || 0), on = document.querySelector(`[data-ca="${c.id}"]`).checked;
+        if (chips !== +c.chips || pts !== +c.points || on !== c.active) { await DB.rpc('admin_challenge_update', { p_id: c.id, p_chips: chips, p_points: pts, p_active: on }); n++; }
+      }
+      closeModal(); toast(n ? `Updated ${n} challenge${n > 1 ? 's' : ''}.` : 'No changes.');
+    } catch (e) { toast(e.message, 5000); }
+  };
+}
+async function relayModal() {
+  let cfg = {}; try { cfg = (await DB.rpc('relay_config')) || {}; } catch (e) {}
+  openModal(`<h2>Connection Relay</h2>
+    <div class="sub">Some school, work and cell networks block direct connections between players. A relay (TURN server) carries the game for those players only. Everyone else still connects directly.</div>
+    <div class="sect">Free option: Metered Open Relay (20 GB a month)</div>
+    <div class="sub" style="margin:0 0 8px">1. Make a free account at metered.ca and choose the free Open Relay plan. 2. Open the TURN Server page, then copy your app name (the part before <b>.metered.live</b>) and the API key shown there. 3. Paste them below.</div>
+    <div class="row2"><label class="field"><span>App name</span><input id="rlApp" placeholder="schatz" value="${esc(cfg.app || '')}"></label>
+      <label class="field"><span>API key</span><input id="rlKey" value="${esc(cfg.key || '')}"></label></div>
+    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Use a different relay instead</summary>
+      <label class="field"><span>ICE servers (JSON list)</span><textarea id="rlCustom" rows="4" style="width:100%" placeholder='[{"urls":"turn:relay.example.com:3478","username":"u","credential":"p"}]'>${cfg.custom ? esc(JSON.stringify(cfg.custom)) : ''}</textarea></label></details>
+    <div class="sub" style="margin:8px 0 0">The key is visible to signed-in players' browsers (it has to be, to connect). It only lets someone use your relay allowance, so delete and replace it in Metered if it's ever abused. Changes apply the next time each player signs in or refreshes.</div>
+    <div class="mfoot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="rlSave">Save</button></div>`);
+  $('#rlSave').onclick = async () => {
+    let custom = null; const raw = $('#rlCustom').value.trim();
+    if (raw) { try { custom = JSON.parse(raw); if (!Array.isArray(custom)) throw 0; } catch (e) { return toast('The custom relay must be a JSON list, like the example.', 5000); } }
+    try { await DB.rpc('admin_set_relay', { p_app: $('#rlApp').value.trim(), p_key: $('#rlKey').value.trim(), p_custom: custom }); relayLoaded = false; loadRelay(); closeModal(); toast('Relay saved.'); }
+    catch (e) { toast(e.message, 5000); }
+  };
+}
 // =====================================================================
 //  SOCIAL: player looks, profiles, leaderboard + seasons, daily bonus, listed tables
 // =====================================================================
@@ -5360,7 +5500,12 @@ function badgeHTML(look, id, big) {
 }
 function nameStyle(eq, name) { return `<span class="nmx${eq && eq.name ? ' ' + esc(eq.name) : ''}">${esc(name)}</span>`; }
 function styledName(id, name) { return isUid(id) ? nameStyle(eqOf(id), name) : esc(name); }
-function titleOf(eq) { return eq && eq.title ? TITLE_NAMES[eq.title] || '' : ''; }
+const THEME_TITLES = { frost: 'Ice Cold', neon: 'Neon Nights', gilded: 'Gilded Age', jazz: 'After Hours', ember: 'Firestarter', jade: 'Jade Dragon' };
+function titleOf(eq) {
+  if (!eq || !eq.title) return '';
+  const m = /^s(\d+)_(\w+)_title$/.exec(eq.title);
+  return m ? `${THEME_TITLES[m[2]] || ''} · S${m[1]}` : TITLE_NAMES[eq.title] || '';
+}
 function titleLine(p) { const t = !p.bot && isUid(p.id) ? titleOf(eqOf(p.id)) : ''; return t ? `<div class="ptitle">${esc(t)}</div>` : ''; }
 function backClass(id) { const b = eqOf(id).back; return b ? 'bk ' + b : ''; }
 // a seated player's badge; looks are fetched in the background the first time we see someone
@@ -5537,7 +5682,7 @@ async function setListed(on) {
 // =====================================================================
 //  COSMETIC SHOP · every chip spent goes back to the Bank
 // =====================================================================
-const SHOP_TABS = [['featured', 'Featured'], ['back', 'Card Backs'], ['felt', 'Table Felts'], ['symbol', 'Symbols'], ['ring', 'Rings'], ['name', 'Name Styles'], ['title', 'Titles'], ['effect', 'Win Effects'], ['owned', 'Owned']];
+const SHOP_TABS = [['featured', 'Featured'], ['season', 'This Season'], ['back', 'Card Backs'], ['felt', 'Table Felts'], ['symbol', 'Symbols'], ['ring', 'Rings'], ['name', 'Name Styles'], ['title', 'Titles'], ['effect', 'Win Effects'], ['owned', 'Owned']];
 const SLOT_LABEL = { back: 'card back', felt: 'felt', ring: 'ring', name: 'name style', title: 'title', effect: 'win effect' };
 const Shop = { cat: null, tab: 'featured' };
 
@@ -5564,27 +5709,31 @@ function drawShop() {
   const C = Shop.cat, me = DB.profile, eq = C.equipped || {};
   let items = C.items;
   if (Shop.tab === 'featured') items = items.filter(i => i.featured);
+  else if (Shop.tab === 'season') items = items.filter(i => i.season != null && C.season && i.season === C.season.number);
   else if (Shop.tab === 'owned') items = items.filter(i => i.owned);
-  else items = items.filter(i => i.category === Shop.tab);
+  else items = items.filter(i => i.category === Shop.tab && (i.season == null || i.owned || (C.season && i.season === C.season.number)));
   const isOn = it => it.category === 'symbol' ? me.avatar === it.data.char : eq[it.category] === it.id;
   const card = it => {
     let act;
     if (it.owned) act = isOn(it) ? (it.category === 'symbol' ? '<button class="btn ghost" disabled>Using ✓</button>' : `<button class="btn ghost" data-unequip="${it.category}">Equipped ✓ · Remove</button>`) : `<button class="btn" data-equip="${it.id}">${it.category === 'symbol' ? 'Use' : 'Equip'}</button>`;
     else if (it.exclusive) act = `<div class="earn">🔒 ${esc(it.description)}</div>`;
     else act = `<button class="btn primary" data-buy="${it.id}"${me.balance < it.price_now ? ' disabled' : ''}>Buy · ${fmt(it.price_now)}</button>`;
+    if (!it.exclusive && it.active && (it.season == null || (C.season && it.season === C.season.number))) act += `<button class="btn ghost gift" data-gift="${it.id}">🎁 Gift to a Friend</button>`;
     const price = it.exclusive ? '<span class="xtag">Exclusive</span>' : it.featured && !it.owned ? `<s>${fmt(it.price)}</s> <b>${fmt(it.price_now)}</b>` : it.owned ? '<span class="xtag own">Owned</span>' : fmt(it.price);
-    const whale = !it.exclusive && it.price >= 500000 ? '<span class="xtag whale">Whale</span>' : '';
+    const whale = (!it.exclusive && it.price >= 500000 ? '<span class="xtag whale">Whale</span>' : '') + (it.season != null ? `<span class="xtag season">Season ${it.season}</span>` : '');
     return `<div class="sitem${it.owned ? ' owned' : ''}">${shopPreview(it, me)}<div class="sinfo"><div class="snm">${esc(it.name)}${whale}</div><div class="sds">${it.exclusive ? '' : esc(it.description)}</div><div class="spr">${price}</div>${act}</div></div>`;
   };
   openModal(`<h2>The Shop</h2>
     <div class="sub" style="margin:0 0 8px">Balance <b style="color:var(--gold-hi)">${fmt(me.balance)}</b> · Everything is permanent. Chips spent here go back to the Bank. Featured items are 20% off and change in ${timeLeft(C.featured_ends)}.</div>
     <div class="lbtabs stabs">${SHOP_TABS.map(t => `<button class="btn ghost${t[0] === Shop.tab ? ' on' : ''}" data-stab="${t[0]}">${t[1]}</button>`).join('')}</div>
     <div class="sgrid">${items.length ? items.map(card).join('') : `<div class="sub">${Shop.tab === 'owned' ? 'Nothing yet. Pick something out!' : 'Nothing here right now.'}</div>`}</div>
+    ${Shop.tab === 'season' ? `<div class="sub" style="margin:10px 0 0">Season ${C.season ? C.season.number : ''} items leave the shop for good in ${C.season ? timeLeft(C.season.ends_at) : '—'}. A new themed set arrives each season.</div>` : ''}
     ${Shop.tab === 'felt' ? '<div class="sub" style="margin:10px 0 0">Your felt shows on tables you host, for everyone seated.</div>' : Shop.tab === 'back' ? '<div class="sub" style="margin:10px 0 0">Everyone sees your card back on your face-down cards.</div>' : Shop.tab === 'effect' ? '<div class="sub" style="margin:10px 0 0">Plays for everyone at the table when you win a pot of 20 big blinds or more.</div>' : ''}
     <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
   document.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { Shop.tab = b.dataset.stab; drawShop(); });
   document.querySelectorAll('[data-fxprev]').forEach(b => b.onclick = () => playWinFx(b.dataset.fxprev, b));
   document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buyItem(C.items.find(i => i.id === b.dataset.buy)));
+  document.querySelectorAll('[data-gift]').forEach(b => b.onclick = () => giftModal(C.items.find(i => i.id === b.dataset.gift)));
   document.querySelectorAll('[data-equip]').forEach(b => b.onclick = () => equipItem(C.items.find(i => i.id === b.dataset.equip)));
   document.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => equipItem(null, b.dataset.unequip));
 }
@@ -5771,7 +5920,7 @@ function showInvite(i) {
 }
 function startSocialLoops() {
   clearInterval(invitePoll);
-  invitePoll = setInterval(() => { if (DB.signedIn()) pollInvites(); }, 15000);
+  invitePoll = setInterval(() => { if (DB.signedIn()) { pollInvites(); eventsLoop(); } }, 15000);
 }
 // =====================================================================
 //  ACHIEVEMENTS
@@ -5816,6 +5965,179 @@ async function achievementsModal(uid, name) {
     <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
 }
 $('#btnInviteT').onclick = inviteFriendsModal;
+setInterval(() => { if (App.mode === 'host' && App.table && App.table.kind === 'td' && App.table.cfg.auto && App.table.status === 'lobby' && App.view) render(); }, 1000);
+// =====================================================================
+//  CHALLENGES · GIFTS & NOTIFICATIONS · AUTO-STARTING TOURNAMENTS · RELAY
+// =====================================================================
+
+// ---------- challenge progress (the host's browser counts hands, sends every 30s) ----------
+const Prog = { buf: {}, timer: null };
+function reportProgress(pid, kind) {
+  if (App.mode !== 'host' || !isUid(pid) || !DB.signedIn()) return;
+  const u = Prog.buf[pid] || (Prog.buf[pid] = {}); u[kind] = (u[kind] || 0) + 1;
+  if (!Prog.timer) Prog.timer = setTimeout(flushProgress, 30000);
+}
+async function flushProgress() {
+  clearTimeout(Prog.timer); Prog.timer = null;
+  const counts = Prog.buf; Prog.buf = {};
+  if (!Object.keys(counts).length || !App.code) return;
+  try { await DB.rpc('report_progress', { p_code: App.code, p_counts: counts }); } catch (e) {}
+  refreshChallenges(true);
+}
+
+// ---------- challenges ----------
+const Ch = { data: null, claimable: 0 };
+async function refreshChallenges(quiet) {
+  if (!DB.signedIn()) return;
+  try {
+    Ch.data = await DB.rpc('challenges_status');
+    const n = Ch.data.list.filter(c => !c.claimed && +c.progress >= +c.target).length;
+    if (n !== Ch.claimable) { Ch.claimable = n; renderAcctBar(); if (n && quiet && !App.inTable) toast(`A challenge is complete. Claim it in Challenges.`, 4000); }
+  } catch (e) { if (!quiet) toast(e.message, 5000); }
+}
+async function challengesModal() {
+  busy('Loading challenges…'); await refreshChallenges(); drawChallenges();
+}
+function drawChallenges() {
+  const D = Ch.data; if (!D) return closeModal();
+  const row = c => {
+    const pct = Math.min(100, Math.round(100 * c.progress / c.target)), done = +c.progress >= +c.target;
+    const btn = c.claimed ? '<span class="chdone">✓ Claimed</span>' : done ? `<button class="btn primary" data-chclaim="${c.id}">Claim</button>` : `<span class="chprog">${fmt(c.progress)} / ${fmt(c.target)}</span>`;
+    return `<div class="chrow${c.claimed ? ' claimed' : done ? ' ready' : ''}"><div class="chb"><div class="chn">${esc(c.name)}</div><div class="chd">${esc(c.description)}</div>
+      <div class="chbar"><i style="width:${pct}%"></i></div></div><div class="chr"><div class="chrw">+${fmt(c.chips)} chips<br><span>+${fmt(c.points)} season pts</span></div>${btn}</div></div>`;
+  };
+  const daily = D.list.filter(c => c.period === 'daily'), weekly = D.list.filter(c => c.period === 'weekly');
+  openModal(`<h2>Challenges</h2><div class="sub">Rewards come from the Bank, and the points count toward this season. Hand challenges count at tables with 2 or more real players.</div>
+    <div class="sect">Today · new ones in ${timeLeft(D.daily_resets)}</div>${daily.map(row).join('')}
+    <div class="sect">This week · new ones in ${timeLeft(D.weekly_resets)}</div>${weekly.map(row).join('')}
+    <div class="mfoot"><button class="btn primary" data-close>Done</button></div>`);
+  document.querySelectorAll('[data-chclaim]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { const r = await DB.rpc('claim_challenge', { p_id: b.dataset.chclaim }); toast(`+${fmt(r.chips)} chips and +${fmt(r.points)} season points.`, 4000); try { chime(); } catch (e) {} }
+    catch (e) { toast(e.message, 5000); }
+    await refreshChallenges(true); refreshProfile(); drawChallenges();
+  });
+}
+
+// ---------- gifts ----------
+async function giftModal(it) {
+  busy('Loading friends…'); await refreshFriends();
+  const F = (Social.data && Social.data.friends) || [];
+  openModal(`<h2>Gift ${esc(it.name)}</h2><div class="sub">${fmt(it.price_now)} chips from your balance go to the Bank, and it lands in your friend's Owned items with a note that it's from you.</div>
+    <div class="scrollbox flist">${F.length ? F.map(f => `<div class="frow"><div class="fl">${badgeHTML(f)}<div><div class="fn">${nameStyle(f.equipped, f.username)}</div></div></div><div class="fa"><button class="btn primary" data-gto="${f.id}">Send · ${fmt(it.price_now)}</button></div></div>`).join('')
+      : '<div class="sub" style="margin:0">Add friends first. Gifts can only go to friends.</div>'}</div>
+    <div class="mfoot"><button class="btn ghost" id="gBack">Back to Shop</button></div>`);
+  $('#gBack').onclick = () => drawShop();
+  document.querySelectorAll('[data-gto]').forEach(b => b.onclick = async () => {
+    const f = F.find(x => x.id === b.dataset.gto); b.disabled = true;
+    try { await DB.rpc('gift_item', { p_user: f.id, p_item: it.id }); toast(`${it.name} is on its way to ${f.username}. 🎁`, 4000); await DB.loadProfile(); renderAcctBar(); Shop.cat = await DB.rpc('shop_catalog'); drawShop(); }
+    catch (e) { toast(e.message, 5000); b.disabled = false; }
+  });
+}
+async function pollNotifications() {
+  if (!DB.signedIn()) return;
+  let list; try { list = await DB.rpc('my_notifications'); } catch (e) { return; }
+  for (const n of list) if (n.kind === 'gift') showCard({ icon: '🎁', html: `<b>${esc(n.data.from)}</b> sent you <b>${esc(n.data.item)}</b>.<div class="ivs">It's in Shop › Owned.</div>`, yes: n.data.category === 'symbol' ? 'Open Shop' : 'Equip It', onYes: () => equipGift(n.data) });
+}
+async function equipGift(d) {
+  try {
+    if (d.category === 'symbol') return shopModal('owned');
+    await DB.rpc('equip_item', { p_slot: d.category, p_item: d.item_id }); await DB.loadProfile(); setLook(DB.uid(), DB.profile); renderAcctBar();
+    toast(`${d.item} equipped.`); if (App.inTable && App.view) render();
+  } catch (e) { toast(e.message, 5000); }
+}
+// a small queue of pop-up cards (gifts, tournaments seating)
+const Cards = { q: [], on: false };
+function showCard(c) { Cards.q.push(c); if (!Cards.on) nextCard(); }
+function nextCard() {
+  const c = Cards.q.shift(); Cards.on = !!c; if (!c) return;
+  let el = $('#popCard');
+  if (!el) { el = document.createElement('div'); el.id = 'popCard'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="ivc"><span class="pci">${c.icon}</span><div>${c.html}</div></div><div class="iva"><button class="btn ghost" id="pcNo">${c.no || 'Close'}</button>${c.yes ? `<button class="btn primary" id="pcYes">${c.yes}</button>` : ''}</div>`;
+  el.classList.add('on'); try { chime(); } catch (e) {}
+  const done = () => { el.classList.remove('on'); clearTimeout(el._t); setTimeout(nextCard, 350); };
+  $('#pcNo').onclick = done;
+  if (c.yes) $('#pcYes').onclick = () => { done(); c.onYes(); };
+  el._t = setTimeout(done, c.ttl || 30000);
+}
+
+// ---------- auto-starting tournaments (sit & gos and scheduled events) ----------
+const Auto = { seen: new Set(), claiming: false };
+async function autoTick() {
+  if (!DB.signedIn()) return;
+  DB.rpc('tournament_tick').catch(() => {});
+  // picked to run the dealer? only from the lobby, never pulling someone out of a game
+  if (!App.inTable && !Auto.claiming && $('#modal').classList.contains('hidden')) {
+    Auto.claiming = true;
+    try {
+      const row = await DB.rpc('claim_auto_host');
+      if (row) {
+        toast(`${row.name} is starting, and your browser is running the dealer. Keep this tab open until it ends.`, 8000);
+        await openAutoTourney(row);
+      }
+    } catch (e) {} finally { Auto.claiming = false; }
+  }
+  // tournaments I entered that are seating now
+  try {
+    const calls = await DB.rpc('my_seat_calls');
+    for (const c of calls) {
+      if (c.code === App.code || Auto.seen.has(c.id)) continue;
+      Auto.seen.add(c.id);
+      showCard({ icon: '🏆', html: `<b>${esc(c.name)}</b> ${c.status === 'running' ? 'is under way. Your seat is waiting.' : 'is seating now.'}<div class="ivs">Room ${esc(c.code)}</div>`, yes: 'Take Your Seat', no: 'Later', onYes: () => joinFriendTable(c.code), ttl: 60000 });
+    }
+  } catch (e) {}
+}
+async function openAutoTourney(row) {
+  const entries = await DB.select('tournament_entries', `select=user_id&tournament_id=eq.${row.id}`).catch(() => []);
+  await startTourneyHost({ name: row.name, game: row.game, stack: Number(row.stack), levelMins: row.level_mins, stakes: row.start_stakes, maxPlayers: row.max_players,
+    prizes: Array.isArray(row.prizes) ? row.prizes : [], split: 'auto', buyIn: Number(row.buy_in), dbId: row.id, siteWide: true, timer: 30, botLevel: 'normal', video: false,
+    auto: true, expected: entries.length }, { hostPlays: entries.some(e => e.user_id === DB.uid()) });
+  if (App.table && App.table.kind === 'td') { App.table.autoOpenedAt = Date.now(); App.table.addLog('This tournament starts on its own when everyone is seated, or in 2 minutes.'); }
+}
+// the auto host starts the tournament once everyone's in, or after 2 minutes
+setInterval(() => {
+  const T = App.table;
+  if (App.mode !== 'host' || !T || T.kind !== 'td' || !T.cfg.auto || T.status !== 'lobby') return;
+  if (!T.autoOpenedAt) T.autoOpenedAt = Date.now();
+  const seated = T.entrants.filter(e => !e.bot && e.connected).length;
+  if ((T.cfg.expected && seated >= T.cfg.expected) || Date.now() - T.autoOpenedAt > 120000) { T.autoOpenedAt = Infinity; tdStartClick(); }
+}, 3000);
+function autoCountdown(T) {
+  if (!T.cfg || !T.cfg.auto || !T.autoOpenedAt || !isFinite(T.autoOpenedAt)) return '';
+  return `Starts automatically in ${Math.max(0, Math.ceil((120000 - (Date.now() - T.autoOpenedAt)) / 1000))}s, or as soon as everyone is seated.`;
+}
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function eventLabel(t) {
+  if (t.kind === 'sitgo') return `Sit & Go · starts when ${t.max_players} are in`;
+  if (t.kind === 'scheduled' && t.starts_at) return `Weekly · starts ${new Date(t.starts_at).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}${t.min_players > 2 ? ` · needs ${t.min_players}` : ''}`;
+  return '';
+}
+
+// ---------- connection relay (TURN) ----------
+let relayLoaded = false;
+async function loadRelay() {
+  if (relayLoaded || !DB.signedIn()) return;
+  try {
+    const cfg = await DB.rpc('relay_config'); if (!cfg) return;
+    let servers = [];
+    if (Array.isArray(cfg.custom) && cfg.custom.length) servers = cfg.custom;
+    else if (cfg.app && cfg.key) {
+      const r = await fetch(`https://${encodeURIComponent(cfg.app)}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(cfg.key)}`);
+      if (r.ok) servers = await r.json();
+    }
+    servers = (Array.isArray(servers) ? servers : []).filter(s => s && s.urls);
+    if (servers.length) { ICE_SERVERS.push(...servers); relayLoaded = true; }
+  } catch (e) {}
+}
+
+// one loop for everything that needs checking every ~15 seconds
+let socialTick = 0;
+function eventsLoop() {
+  if (!DB.signedIn()) return;
+  socialTick++;
+  pollNotifications(); autoTick();
+  if (socialTick % 4 === 0 && !App.inTable) refreshChallenges(true);
+}
 init();
 </script>
 </body>
