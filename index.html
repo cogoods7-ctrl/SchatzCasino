@@ -1121,6 +1121,7 @@ const DB = {
   setSession(d) {
     this.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), user: d.user };
     this.save();
+    try { if (d.user && d.user.email) localStorage.setItem('schatz.email', d.user.email); } catch (e) {}
   },
   async req(path, { method = 'GET', body, auth = true, headers = {} } = {}) {
     if (auth) await this.ensureFresh();
@@ -1138,24 +1139,53 @@ const DB = {
     }
     return data;
   },
+  // Every tab of The Schatz in this browser shares one sign-in. Supabase hands out a new refresh token each time it is
+  // used and ends the whole sign-in if an old one is reused, so tabs must pick up each other's newer tokens and must
+  // never refresh at the same time.
+  stored() { try { return JSON.parse(localStorage.getItem('schatz.auth') || 'null'); } catch (e) { return null; } },
+  adoptStored() {
+    const s = this.stored();
+    if (!s || !s.access_token || !s.user) return false;
+    if (!this.session) { this.session = s; return true; }
+    if (s.user.id === this.session.user.id && s.expires_at >= this.session.expires_at && s.access_token !== this.session.access_token) { this.session = s; return true; }
+    return false;
+  },
+  fresh() { return this.session && this.session.expires_at * 1000 - Date.now() > 90000; },
   async ensureFresh() {
     if (!this.session) return;
-    if (this.session.expires_at * 1000 - Date.now() > 90000) return;
-    if (!this.refreshing) this.refreshing = this.refresh().finally(() => { this.refreshing = null; });
+    this.adoptStored();
+    if (this.fresh()) return;
+    if (!this.refreshing) this.refreshing = this.lockedRefresh().finally(() => { this.refreshing = null; });
     await this.refreshing;
   },
+  async lockedRefresh() {
+    const run = async () => { this.adoptStored(); if (this.fresh()) return; await this.refresh(); };
+    if (navigator.locks && navigator.locks.request) return navigator.locks.request('schatz-auth-refresh', run);
+    return run();
+  },
   async refresh() {
+    const tryWith = tok => this.req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', auth: false, body: { refresh_token: tok } });
+    const tried = this.session.refresh_token;
     try {
-      const d = await this.req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', auth: false, body: { refresh_token: this.session.refresh_token } });
-      this.setSession(d);
+      this.setSession(await tryWith(tried));
     } catch (e) {
-      if (!e.network) { this.session = null; this.save(); if (typeof onSignedOut === 'function') onSignedOut('Your session expired. Please sign in again.'); }
+      if (e.network || (e.status && e.status >= 500)) throw e;
+      // another tab may have refreshed a moment ago; use its token before giving up
+      if (this.adoptStored() && this.fresh()) return;
+      const s = this.stored();
+      if (s && s.refresh_token && s.refresh_token !== this.session.refresh_token) {
+        try { this.setSession(await tryWith(s.refresh_token)); return; } catch (e2) {}
+      }
+      if (this.session && this.session.refresh_token === tried) {
+        this.session = null; this.save();
+        if (typeof onSignedOut === 'function') onSignedOut('Your sign-in expired. Please sign in again.');
+      }
       throw e;
     }
   },
   async signIn(email, password) {
     const d = await this.req('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password } });
-    this.setSession(d); return d;
+    this.setSession(d); try { localStorage.setItem('schatz.email', email); } catch (e) {} return d;
   },
   async signUp(email, password, username) {
     const ok = await this.req('/rest/v1/rpc/username_available', { method: 'POST', auth: false, body: { p_name: username } });
@@ -1178,6 +1208,12 @@ const DB = {
   },
 };
 DB.load();
+// keep every tab on the newest sign-in
+window.addEventListener('storage', e => {
+  if (e.key !== 'schatz.auth') return;
+  let s = null; try { s = JSON.parse(e.newValue || 'null'); } catch (x) {}
+  if (s && s.access_token) { if (!DB.session || s.user.id === DB.session.user.id) DB.session = s; }
+});
 // =====================================================================
 //  GAME ENGINE  (runs only in the host's browser — the "house")
 // =====================================================================
@@ -4703,8 +4739,24 @@ function setAuthTab(up) {
   App.authUp = up;
 }
 function onSignedOut(msg) {
-  if (App.inTable) { App.leaving = true; cleanup(); }
+  // never tear down a table over a sign-in problem: the game keeps going and cash-outs wait in this browser
+  if (App.inTable) { reauthModal(msg); return; }
   DB.profile = null; showAuth(); if (msg) toast(msg, 5000);
+}
+function reauthModal(msg) {
+  if ($('#raPass')) return;
+  let email = ''; try { email = localStorage.getItem('schatz.email') || ''; } catch (e) {}
+  openModal(`<h2>Sign in again</h2><div class="sub">${esc(msg || 'Your sign-in expired.')} The table keeps running. Cash-outs are saved in this browser and go through as soon as you're signed back in.</div>
+    <label class="field"><span>Email</span><input id="raEmail" type="email" value="${esc(email)}" autocomplete="email"></label>
+    <label class="field"><span>Password</span><input id="raPass" type="password" autocomplete="current-password"></label>
+    <div class="mfoot"><button class="btn primary" id="raGo">Sign In</button></div>`);
+  $('#raGo').onclick = async () => {
+    $('#raGo').disabled = true;
+    try {
+      await DB.signIn($('#raEmail').value.trim(), $('#raPass').value);
+      closeModal(); toast('Signed back in.'); await DB.loadProfile().catch(() => {}); renderAcctBar(); processCashQ();
+    } catch (e) { toast(e.message, 5000); $('#raGo').disabled = false; }
+  };
 }
 async function bootAccount() {
   for (const b of document.querySelectorAll('[data-auth]')) b.onclick = () => setAuthTab(b.dataset.auth === 'up');
@@ -4908,22 +4960,38 @@ function processCashQ() {
   if (cashBusy || !DB.signedIn()) return cashBusy || Promise.resolve();
   cashBusy = (async () => {
     let q = loadQ();
+    const same = (x, item) => x.user === item.user && x.table === item.table && x.chips === item.chips && x.type === item.type && x.tid === item.tid;
     for (const item of q.slice()) {
       try {
-        if (item.type === 'payout') await DB.rpc('tournament_payout', { p_tid: item.tid, p_results: item.results });
-        else await DB.rpc('table_cashout', { p_table: item.table, p_user: item.user, p_chips: item.chips, p_repaid: item.repaid });
-        q = loadQ().filter(x => !(x.user === item.user && x.table === item.table && x.chips === item.chips && x.type === item.type && x.tid === item.tid)); saveQ(q);
+        let r;
+        if (item.type === 'payout') r = await DB.rpc('tournament_payout', { p_tid: item.tid, p_results: item.results });
+        else r = await DB.rpc('table_cashout', { p_table: item.table, p_user: item.user, p_chips: item.chips, p_repaid: item.repaid });
+        // a cash-out for someone the database doesn't show as seated would vanish quietly; tell the owner instead
+        if (item.type === 'cashout' && r && r.ok === false && item.chips > 0) await reportFailedSettlement(item, 'The database did not show them seated at this table');
+        q = loadQ().filter(x => !same(x, item)); saveQ(q);
       } catch (e) {
-        if (e.network) break;
-        console.warn('settlement failed', item, e.message);
-        if (!/Already settled/i.test(e.message)) toast(`Could not settle ${item.name || 'a payout'}: ${e.message}`, 6000);
-        q = loadQ().filter(x => x !== item && !(x.user === item.user && x.table === item.table && x.chips === item.chips && x.type === item.type)); saveQ(q);
+        // connection, server or sign-in trouble: keep it and try again later; never drop a cash-out for these
+        if (e.network || !e.status || e.status >= 500 || e.status === 401 || e.status === 403 || /JWT|sign in/i.test(e.message)) break;
+        console.warn('settlement rejected', item, e.message);
+        if (!/Already settled/i.test(e.message)) {
+          toast(`Could not settle ${item.name || 'a payout'}: ${e.message}. The owner has been notified.`, 7000);
+          await reportFailedSettlement(item, e.message);
+        }
+        q = loadQ().filter(x => !same(x, item)); saveQ(q);
       }
     }
   })().finally(() => { cashBusy = null; refreshProfile(); });
   return cashBusy;
 }
 setInterval(() => { if (loadQ().length) processCashQ(); }, 15000);
+async function reportFailedSettlement(item, reason) {
+  try {
+    await DB.rpc('report_failed_settlement', { p_table: item.table || null, p_tid: item.tid || null, p_user: item.user || null, p_chips: item.chips || 0, p_reason: String(reason).slice(0, 200), p_detail: item });
+  } catch (e) {
+    // keep a local copy so nothing is lost even if this report can't be sent
+    try { const f = JSON.parse(localStorage.getItem('schatz.cashFailed') || '[]'); f.push({ ...item, reason: String(reason), at: Date.now() }); localStorage.setItem('schatz.cashFailed', JSON.stringify(f.slice(-50))); } catch (x) {}
+  }
+}
 async function closeAccountTable() {
   const T = App.table; if (!T || !T.dbTable) return;
   T.abortHand();
@@ -5227,7 +5295,7 @@ function renderDashboard() {
   const players_ = `<div class="dsec"><div class="panel"><h3>Players <span><button class="btn" id="dMint">Add Chips to the Bank</button> <button class="btn" id="dGiveAll">Gift Everyone</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>Player</th><th class="num">Balance</th><th class="num">Owes</th><th class="num"></th></tr>${players.map(prow).join('')}</table></div></div></div>`;
   const tsum = id => seats.filter(x => x.table_id === id).reduce((a, x) => a + Number(x.bought_in), 0);
   const tbl = `<div class="dsec"><div class="panel"><h3>Open Tables</h3>${tables.length ? `<table class="dtable"><tr><th>Table</th><th>Host</th><th class="num">Bought in</th><th>Active</th><th class="num"></th></tr>${tables.map(t => `<tr><td>${esc(t.code)} · ${esc(GAMES[t.game] ? GAMES[t.game].name : t.game)}</td><td>${esc(t.profiles ? t.profiles.username : '')}</td><td class="num">${fmt(tsum(t.id))}</td><td>${ago(t.last_active)}</td><td class="num"><button class="btn ghost" data-drefund="${t.id}">Refund &amp; Close</button></td></tr>`).join('')}</table>` : '<div class="sub" style="margin:0">No account-chip tables are open.</div>'}<div class="sub" style="margin:10px 0 0">Use Refund &amp; Close only for a table whose host disappeared: it returns everyone's buy-in.</div></div></div>`;
-  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', challenge: 'Challenge', shop: 'Shop', season_prize: 'Season prize', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
+  const kinds = { signup: 'Signup', buyin: 'Buy-in', cashout: 'Cash-out', loan: 'Loan', refund: 'Refund', gift: 'Gift', reward: 'Reward', adjustment: 'Adjustment', fee: 'Fee', tournament_buyin: 'Tourney buy-in', tournament_prize: 'Tourney prize', tournament_refund: 'Tourney refund', daily_bonus: 'Daily bonus', challenge: 'Challenge', settle_failed: '⚠ Not applied', shop: 'Shop', season_prize: 'Season prize', mint: 'Bank +', guarantee: 'Guarantee', table_close: 'Table closed', tournament_leftover: 'Pool leftover', forgive: 'Forgiven' };
   const list = Dash.txFilter === 'flagged' ? txs.filter(t => t.flagged) : txs;
   const tx = `<div class="dsec"><div class="panel"><h3>Transactions <span><button class="btn ghost${Dash.txFilter === 'all' ? ' on' : ''}" data-dtx="all">All</button><button class="btn ghost${Dash.txFilter === 'flagged' ? ' on' : ''}" data-dtx="flagged">Flagged</button></span></h3><div class="scrollbox"><table class="dtable"><tr><th>When</th><th>Player</th><th>What</th><th class="num">Player</th><th class="num">Bank</th></tr>${list.map(t => `<tr class="${t.flagged ? 'flag' : ''}"><td>${ago(t.created_at)}</td><td>${esc(t.profiles ? t.profiles.username : '—')}</td><td>${esc(kinds[t.kind] || t.kind)}<div style="font-size:.68rem;color:var(--muted)">${esc(t.note || '')}</div>${t.flagged ? `<button class="btn ghost" data-dclear="${t.id}">Mark reviewed</button>` : ''}</td><td class="num">${t.amount ? (t.amount > 0 ? '+' : '−') + fmt(Math.abs(t.amount)) : ''}</td><td class="num">${t.bank_delta ? (t.bank_delta > 0 ? '+' : '−') + fmt(Math.abs(t.bank_delta)) : ''}</td></tr>`).join('') || '<tr><td colspan="5">Nothing here.</td></tr>'}</table></div><div class="sub" style="margin:10px 0 0">Flagged: unusually large cash-outs. A flag isn't proof of cheating, just worth a look.</div></div></div>`;
   const st = { registering: 'Registration open', open: 'Room open — seating', running: 'Running', done: 'Finished', cancelled: 'Cancelled' };
