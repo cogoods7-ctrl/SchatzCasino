@@ -733,6 +733,7 @@ body.land .reqbar{bottom:12px;left:40%}
 #popCard .pci{font-size:26px}#popCard .iva{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
 @media (max-width:560px){#popCard{left:10px;right:10px;max-width:none}.chrow{flex-wrap:wrap}.chr{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
 #tourneyList a,.sub a,#modal .sub a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:2px}
+#tbTour.play{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(255,255,255,.25)}
 .dsec{margin-bottom:18px}
 .dsec .panel{padding:16px 18px}
 .dsec h3{font-family:var(--serif);font-weight:400;color:var(--gold-hi);margin:0 0 10px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -3525,14 +3526,15 @@ function leaveTable(then) {
     App.leaving = true;
     const scores = App.table ? App.table.scores() : (App.view ? App.view.scores : null);
     if (App.mode === 'client') send({ t: 'leave' });
+    const acct = !!(T && T.settings && T.settings.account) || !!(App.view && App.view.settings && App.view.settings.account);
     if (App.mode === 'host' && T && T.settings && T.settings.account) { busy('Cashing everyone out…'); await closeAccountTable(); closeModal(); }
     else if (App.mode === 'host' && T && T.listId && !tdLive) DB.rpc('close_table', { p_table: T.listId }).catch(() => {});
     if ((App.mode === 'host' || App.mode === 'solo') && !tdLive) clearSave();
-    setTimeout(() => { cleanup(); showLobby(); refreshLobby(); if (then) then(); else if (scores && scores.length) showSummary(scores, 'Your session'); }, 150);
+    setTimeout(() => { cleanup(); showLobby(); refreshLobby(); if (then) then(); else if (scores && scores.length) showSummary(scores, App.mode === 'solo' ? 'Solo session · play money, your balance did not change' : acct ? 'Your session · account chips' : 'Your session · play money, balances did not change'); }, 150);
   };
   if (App.mode === 'host' && tdLive) confirmBox('Leave the Tournament?', 'You are running this tournament. Leaving pauses it for everyone until you reopen it from the lobby.', 'Leave', go);
-  else if (App.mode === 'host') confirmBox('Close the Table?', 'You are the host. Leaving closes the table for everyone seated and shows the final scores.', 'Close Table', go);
-  else confirmBox('Leave the Table?', App.mode === 'solo' ? 'Your solo session will end.' : 'You can rejoin with the same room code.', 'Leave', go);
+  else if (App.mode === 'host') confirmBox('Close the Table?', 'You are the host. Leaving closes the table for everyone seated and shows the final scores. ' + (T && T.settings && T.settings.account ? 'Everyone is cashed out to their account balances.' : 'This is a play-money table, so nobody\'s account balance changes.'), 'Close Table', go);
+  else confirmBox('Leave the Table?', App.mode === 'solo' ? 'Your solo session will end. Solo play never changes your balance.' : (App.view && App.view.settings && App.view.settings.account ? 'The host cashes your chips out to your account balance. ' : 'This is a play-money table, so your balance doesn\'t change. ') + 'You can rejoin with the same room code.', 'Leave', go);
 }
 window.addEventListener('beforeunload', e => { if (App.mode === 'host' && App.conns.size) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -3573,7 +3575,9 @@ function render() {
   const tb = $('#tbTour');
   if (v.td) { tb.classList.remove('hidden'); tb.innerHTML = v.td.status === 'done' ? 'Tournament over' : `Lvl ${v.td.level} · ${v.td.alive}/${v.td.count} left · <span data-lvl>${mmss(v.td.nextLevelIn)}</span>`; }
   else if (v.tourney) { tb.classList.remove('hidden'); tb.innerHTML = v.tourney.done ? 'Tournament over' : `Tournament · Lvl ${v.tourney.level} · ${v.tourney.alive}/${v.tourney.count} left · <span data-lvl>${mmss(v.tourney.nextLevelIn)}</span>`; }
-  else tb.classList.add('hidden');
+  else if (App.mode !== 'solo') { tb.classList.remove('hidden'); tb.classList.toggle('play', !v.settings.account); tb.innerHTML = v.settings.account ? 'Account chips' : 'Play money · balances not affected'; }
+  else { tb.classList.remove('hidden'); tb.classList.add('play'); tb.innerHTML = 'Solo · play money'; }
+  if (v.td || v.tourney) tb.classList.remove('play');
   $('#roomCode').innerHTML = App.mode === 'solo' ? '<small>Table</small>SOLO' : `<small>Room</small>${esc(v.code)}`;
   $('#btnSettings').classList.toggle('hidden', !isHost);
   if (v.td) tdExtras(v);
@@ -4257,7 +4261,8 @@ function setupModal(mode) {
     const account = !solo && $('#sAcct').value === '1';
     const cfg = Object.assign({ game: $('#sGame').value, stakes: +$('#sStakes').value, startStack: +$('#sStack').value, timer: +$('#sTimer').value, bots: account ? 0 : +$('#sBots').value, botLevel: $('#sSkill').value, video: !solo && $('#sVideo').value === '1', account, listed: !solo && $('#sList').value === '1' }, readRebuyFields());
     if (account && DB.profile && DB.profile.balance < cfg.startStack) return toast(`Your balance (${fmt(DB.profile.balance)}) is less than the ${fmt(cfg.startStack)} buy-in.`, 5000);
-    store.set('setup', JSON.stringify(Object.assign(last, cfg, solo ? { soloBots: cfg.bots } : { bots: cfg.bots })));
+    const keep = solo ? { account: last.account, listed: last.listed, video: last.video, soloBots: cfg.bots, bots: last.bots } : { bots: cfg.bots };
+    store.set('setup', JSON.stringify(Object.assign(last, cfg, keep)));
     if (solo) { closeModal(); startSolo(cfg); } else startHost(cfg);
   };
   const syncAcct = () => { const a = $('#sAcct') && $('#sAcct').value === '1'; $('#sBots').disabled = a; if (a) $('#sBots').value = '0'; $('#sBots').closest('label').querySelector('span').textContent = a ? 'House bots (off for account chips)' : 'House bots'; };
@@ -4995,9 +5000,19 @@ async function reportFailedSettlement(item, reason) {
 async function closeAccountTable() {
   const T = App.table; if (!T || !T.dbTable) return;
   T.abortHand();
+  const me = T.player(App.me.id), mine = me ? Math.max(0, Math.floor(me.chips)) : 0;
+  let before = null; try { const p0 = await DB.loadProfile(); before = p0 ? Number(p0.balance) : null; } catch (e) {}
   for (const p of T.players.filter(x => !x.bot)) queueCashout(T, p);
-  await processCashQ();
-  if (loadQ().some(x => x.table === T.dbTable)) { toast('Some cash-outs will finish next time you open The Schatz.', 6000); return; }
+  for (let i = 0; i < 3 && loadQ().some(x => x.table === T.dbTable); i++) { await processCashQ(); if (loadQ().some(x => x.table === T.dbTable)) await new Promise(r => setTimeout(r, 1200)); }
+  if (loadQ().some(x => x.table === T.dbTable)) { toast('Could not reach the casino database. Your cash-outs are saved in this browser and will go through automatically. Keep The Schatz open or reopen it on this device.', 9000); return; }
+  try {
+    const p = await DB.loadProfile();
+    if (p && before != null && me) {
+      const got = Number(p.balance) - before;
+      setTimeout(() => toast(got >= mine ? `Cashed out ${fmt(mine)} chips. Your balance is now ${fmt(p.balance)}.`
+        : `Your cash-out of ${fmt(mine)} chips was not applied. It's flagged on the Owner Dashboard so it can be fixed.`, 8000), 400);
+    }
+  } catch (e) {}
   try { await DB.rpc('close_table', { p_table: T.dbTable }); } catch (e) { console.warn(e); }
   refreshProfile();
 }
